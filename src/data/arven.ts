@@ -5,7 +5,7 @@ import serviceDrain from "@/assets/service-drain-cleaning.webp.asset.json";
 import serviceBathroom from "@/assets/service-bathroom-toilet.webp.asset.json";
 import serviceBoiler from "@/assets/service-boiler.webp.asset.json";
 import servicePipe from "@/assets/service-pipe-repair.webp.asset.json";
-import serviceMaintenance from "@/assets/service-maintenance.webp.asset.json";
+import serviceThermalAcoustic from "@/assets/service-thermal-acoustic.png.asset.json";
 import workCascadeBoilers from "@/assets/work-cascade-boilers.webp.asset.json";
 import workLectusCascade from "@/assets/work-lectus-cascade.webp.asset.json";
 import workPprcManifold from "@/assets/work-pprc-manifold.webp.asset.json";
@@ -146,17 +146,17 @@ export const SERVICES: ServiceItem[] = [
     steps: ["Arızalı iç takım veya conta noktasının tespiti", "Kırmadan kumanda panelinden parça değişimi", "Dolum, boşaltma ve sızdırmazlık testi"],
   },
   {
-    id: "musluk-batarya",
-    slug: "musluk-batarya-tamiri",
-    title: "Musluk & Batarya Tamiri ve Montajı",
-    shortTitle: "Musluk & Batarya",
-    image: serviceMaintenance.url,
+    id: "termal-akustik-analiz",
+    slug: "termal-kamera-akustik-analiz",
+    title: "Termal Kamera & Akustik Dinleme Analizi",
+    shortTitle: "Termal & Akustik Analiz",
+    image: serviceThermalAcoustic.url,
     summary:
-      "Damlatan musluk, lavabo ve mutfak bataryası, ankastre duş seti ve taharet musluğu değişimini hızla yapıyoruz.",
+      "FLIR termal kamera, akustik dinleme ve nem ölçer ile duvar, zemin ve ısıtma hatlarını kırmadan detaylı analiz ediyoruz.",
     details:
-      "Sürekli damlatan bataryalar hem su faturasını yükseltir hem de tezgah ve dolaplarda rutubete yol açar. Kartuş değişimi, yeni batarya montajı, ara musluk ve fleks hortum yenileme işlemlerini tek ziyarette çözüyoruz.",
-    highlights: ["Lavabo ve eviye batarya montajı", "Ankastre duş bataryası tamiri", "Ara musluk ve fleks değişimi", "Su tasarruflu kartuş yenileme"],
-    steps: ["Mevcut batarya ve bağlantı hatlarının kontrolü", "Sızdırmaz yeni batarya veya kartuş montajı", "Sıcak-soğuk basınç ve damlama testi"],
+      "Arven Tesisat'ın uzmanlık alanı olan tahripsiz teşhis sistemiyle sıcak-soğuk su hatları, yerden ısıtma devreleri ve gizli rutubet kaynaklarını milimetrik doğrulukla haritalıyoruz. Gereksiz kırım ve tadilat masrafını ortadan kaldırarak yalnızca sorunlu noktaya müdahale edilmesini sağlıyoruz.",
+    highlights: ["FLIR yüksek çözünürlüklü termal tarama", "Hassas akustik dinleme ile noktasal tespit", "Isı kaybı ve gizli rutubet haritalama", "Kırmadan yazılı teşhis ve çözüm planı"],
+    steps: ["Termal kamera ile sıcak-soğuk hat ve yüzey taraması", "Akustik dinleme ve nem ölçer ile nokta doğrulaması", "Detaylı teşhis paylaşımı ve kırmadan onarım planı"],
   },
   {
     id: "banyo-mutfak",
