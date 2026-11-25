@@ -10,33 +10,124 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as HakkimizdaRouteImport } from './routes/hakkimizda'
+import { Route as HizmetBolgeleriRouteImport } from './routes/hizmet-bolgeleri'
+import { Route as HizmetlerRouteImport } from './routes/hizmetler'
+import { Route as IletisimRouteImport } from './routes/iletisim'
+import { Route as ReferanslarRouteImport } from './routes/referanslar'
+import { Route as HizmetlerIndexRouteImport } from './routes/hizmetler.index'
+import { Route as HizmetlerSlugRouteImport } from './routes/hizmetler.$slug'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const HakkimizdaRoute = HakkimizdaRouteImport.update({
+  id: '/hakkimizda',
+  path: '/hakkimizda',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const HizmetBolgeleriRoute = HizmetBolgeleriRouteImport.update({
+  id: '/hizmet-bolgeleri',
+  path: '/hizmet-bolgeleri',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const HizmetlerRoute = HizmetlerRouteImport.update({
+  id: '/hizmetler',
+  path: '/hizmetler',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const IletisimRoute = IletisimRouteImport.update({
+  id: '/iletisim',
+  path: '/iletisim',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ReferanslarRoute = ReferanslarRouteImport.update({
+  id: '/referanslar',
+  path: '/referanslar',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const HizmetlerIndexRoute = HizmetlerIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => HizmetlerRoute,
+} as any)
+const HizmetlerSlugRoute = HizmetlerSlugRouteImport.update({
+  id: '/$slug',
+  path: '/$slug',
+  getParentRoute: () => HizmetlerRoute,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/hakkimizda': typeof HakkimizdaRoute
+  '/hizmet-bolgeleri': typeof HizmetBolgeleriRoute
+  '/hizmetler': typeof HizmetlerRouteWithChildren
+  '/iletisim': typeof IletisimRoute
+  '/referanslar': typeof ReferanslarRoute
+  '/hizmetler/$slug': typeof HizmetlerSlugRoute
+  '/hizmetler/': typeof HizmetlerIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/hakkimizda': typeof HakkimizdaRoute
+  '/hizmet-bolgeleri': typeof HizmetBolgeleriRoute
+  '/iletisim': typeof IletisimRoute
+  '/referanslar': typeof ReferanslarRoute
+  '/hizmetler/$slug': typeof HizmetlerSlugRoute
+  '/hizmetler': typeof HizmetlerIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/hakkimizda': typeof HakkimizdaRoute
+  '/hizmet-bolgeleri': typeof HizmetBolgeleriRoute
+  '/hizmetler': typeof HizmetlerRouteWithChildren
+  '/iletisim': typeof IletisimRoute
+  '/referanslar': typeof ReferanslarRoute
+  '/hizmetler/$slug': typeof HizmetlerSlugRoute
+  '/hizmetler/': typeof HizmetlerIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/hakkimizda'
+    | '/hizmet-bolgeleri'
+    | '/hizmetler'
+    | '/iletisim'
+    | '/referanslar'
+    | '/hizmetler/$slug'
+    | '/hizmetler/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/hakkimizda'
+    | '/hizmet-bolgeleri'
+    | '/iletisim'
+    | '/referanslar'
+    | '/hizmetler/$slug'
+    | '/hizmetler'
+  id:
+    | '__root__'
+    | '/'
+    | '/hakkimizda'
+    | '/hizmet-bolgeleri'
+    | '/hizmetler'
+    | '/iletisim'
+    | '/referanslar'
+    | '/hizmetler/$slug'
+    | '/hizmetler/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  HakkimizdaRoute: typeof HakkimizdaRoute
+  HizmetBolgeleriRoute: typeof HizmetBolgeleriRoute
+  HizmetlerRoute: typeof HizmetlerRouteWithChildren
+  IletisimRoute: typeof IletisimRoute
+  ReferanslarRoute: typeof ReferanslarRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +139,79 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/hakkimizda': {
+      id: '/hakkimizda'
+      path: '/hakkimizda'
+      fullPath: '/hakkimizda'
+      preLoaderRoute: typeof HakkimizdaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/hizmet-bolgeleri': {
+      id: '/hizmet-bolgeleri'
+      path: '/hizmet-bolgeleri'
+      fullPath: '/hizmet-bolgeleri'
+      preLoaderRoute: typeof HizmetBolgeleriRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/hizmetler': {
+      id: '/hizmetler'
+      path: '/hizmetler'
+      fullPath: '/hizmetler'
+      preLoaderRoute: typeof HizmetlerRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/iletisim': {
+      id: '/iletisim'
+      path: '/iletisim'
+      fullPath: '/iletisim'
+      preLoaderRoute: typeof IletisimRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/referanslar': {
+      id: '/referanslar'
+      path: '/referanslar'
+      fullPath: '/referanslar'
+      preLoaderRoute: typeof ReferanslarRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/hizmetler/': {
+      id: '/hizmetler/'
+      path: '/'
+      fullPath: '/hizmetler/'
+      preLoaderRoute: typeof HizmetlerIndexRouteImport
+      parentRoute: typeof HizmetlerRoute
+    }
+    '/hizmetler/$slug': {
+      id: '/hizmetler/$slug'
+      path: '/$slug'
+      fullPath: '/hizmetler/$slug'
+      preLoaderRoute: typeof HizmetlerSlugRouteImport
+      parentRoute: typeof HizmetlerRoute
+    }
   }
 }
 
+interface HizmetlerRouteChildren {
+  HizmetlerSlugRoute: typeof HizmetlerSlugRoute
+  HizmetlerIndexRoute: typeof HizmetlerIndexRoute
+}
+
+const HizmetlerRouteChildren: HizmetlerRouteChildren = {
+  HizmetlerSlugRoute: HizmetlerSlugRoute,
+  HizmetlerIndexRoute: HizmetlerIndexRoute,
+}
+
+const HizmetlerRouteWithChildren = HizmetlerRoute._addFileChildren(
+  HizmetlerRouteChildren,
+)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  HakkimizdaRoute: HakkimizdaRoute,
+  HizmetBolgeleriRoute: HizmetBolgeleriRoute,
+  HizmetlerRoute: HizmetlerRouteWithChildren,
+  IletisimRoute: IletisimRoute,
+  ReferanslarRoute: ReferanslarRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

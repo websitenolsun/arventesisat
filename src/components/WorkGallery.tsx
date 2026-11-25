@@ -2,7 +2,13 @@ import { useState } from "react";
 import { X, ZoomIn } from "lucide-react";
 import { WORK_PROJECTS, type WorkProject } from "@/data/arven";
 
-const CATEGORIES = ["Tümü", "Isıtma & Kaskad", "Yerden Isıtma", "Mekanik Tesisat"] as const;
+const CATEGORIES = [
+  "Tümü",
+  "Isıtma & Kaskad",
+  "Yerden Isıtma",
+  "Mekanik Tesisat",
+  "Kaçak & Banyo",
+] as const;
 
 export function WorkGallery() {
   const [activeCategory, setActiveCategory] = useState<string>("Tümü");
