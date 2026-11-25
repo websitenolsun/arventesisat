@@ -1,7 +1,6 @@
-import { useState, type FormEvent } from "react";
 import { createFileRoute } from "@tanstack/react-router";
-import { CheckCircle2, Clock, MapPin, MessageCircle, Phone } from "lucide-react";
-import { CONTACT, SERVICES } from "@/data/arven";
+import { Clock, FileCheck2, MapPin, MessageCircle, Phone } from "lucide-react";
+import { CONTACT } from "@/data/arven";
 
 export const Route = createFileRoute("/iletisim")({
   head: () => ({
@@ -25,25 +24,6 @@ export const Route = createFileRoute("/iletisim")({
 });
 
 function IletisimPage() {
-  const [name, setName] = useState("");
-  const [district, setDistrict] = useState("");
-  const [service, setService] = useState(SERVICES[0]?.shortTitle ?? "Su Kaçağı Tespiti");
-  const [note, setNote] = useState("");
-  const [error, setError] = useState("");
-  const [sent, setSent] = useState(false);
-
-  function handleSubmit(e: FormEvent) {
-    e.preventDefault();
-    if (!name.trim() || !district.trim()) {
-      setError("Lütfen adınızı ve ilçenizi yazın.");
-      return;
-    }
-    setError("");
-    const text = `Merhaba, adım ${name.trim()}. İlçe: ${district.trim()}. Hizmet: ${service}.${note.trim() ? ` Not: ${note.trim()}` : ""}`;
-    window.open(`${CONTACT.whatsappBase}?text=${encodeURIComponent(text)}`, "_blank", "noopener,noreferrer");
-    setSent(true);
-  }
-
   return (
     <>
       <section className="bg-primary py-14 text-primary-foreground sm:py-20">
@@ -53,139 +33,99 @@ function IletisimPage() {
           </p>
           <h1 className="mt-2 text-3xl font-extrabold tracking-tight sm:text-5xl">İletişim</h1>
           <p className="mt-4 max-w-2xl text-base text-primary-foreground/85">
-            Acil su kaçağı, tıkanıklık veya planlı tesisat işleriniz için 7/24 doğrudan arayabilir
-            veya WhatsApp üzerinden hızlı servis talebi oluşturabilirsiniz.
+            Form doldurmakla vakit kaybetmeyin. Acil su kaçağı, tıkanıklık veya planlı tesisat
+            işleriniz için 7/24 doğrudan arayabilir veya WhatsApp üzerinden konum ve fotoğraf
+            göndererek hemen bilgi alabilirsiniz.
           </p>
         </div>
       </section>
 
       <section className="py-14 sm:py-20">
-        <div className="mx-auto grid max-w-6xl grid-cols-1 gap-8 px-4 sm:px-6 lg:grid-cols-12">
-          <div className="space-y-4 lg:col-span-5">
-            <div className="rounded-2xl border border-border bg-surface-subtle p-6">
-              <div className="flex items-start gap-3">
-                <Phone className="mt-0.5 h-5 w-5 text-brand-orange" />
-                <div>
-                  <h2 className="text-sm font-bold text-primary">Telefon (7/24)</h2>
-                  <a href={CONTACT.phoneHref} className="mt-1 block text-lg font-extrabold text-foreground hover:text-primary">
-                    {CONTACT.phoneDisplay}
-                  </a>
-                </div>
+        <div className="mx-auto max-w-6xl px-4 sm:px-6">
+          <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
+            <div className="flex flex-col justify-between rounded-3xl border border-border bg-card p-8 shadow-xs">
+              <div>
+                <span className="inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-brand-orange/15 text-brand-orange">
+                  <Phone className="h-6 w-6" />
+                </span>
+                <p className="mt-5 text-xs font-semibold tracking-[0.16em] text-muted-foreground uppercase">
+                  7/24 ACİL TELEFON HATTI
+                </p>
+                <h2 className="mt-2 text-2xl font-extrabold text-primary sm:text-3xl">
+                  {CONTACT.phoneDisplay}
+                </h2>
+                <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
+                  Acil su kaçağı, patlak boru veya tıkanıklık durumlarında doğrudan ustamızla görüşün;
+                  en yakın saha ekibimizi aynı gün adresinize yönlendirelim.
+                </p>
+              </div>
+              <div className="mt-8">
+                <a
+                  href={CONTACT.phoneHref}
+                  className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-brand-orange px-6 py-3.5 text-sm font-semibold text-brand-orange-foreground transition-opacity hover:opacity-90 sm:w-auto"
+                >
+                  <Phone className="h-4 w-4" />
+                  Hemen Ara
+                </a>
               </div>
             </div>
 
-            <div className="rounded-2xl border border-border bg-surface-subtle p-6">
-              <div className="flex items-start gap-3">
-                <MapPin className="mt-0.5 h-5 w-5 text-brand-orange" />
-                <div>
-                  <h2 className="text-sm font-bold text-primary">Servis Merkezi & Kapsam</h2>
-                  <p className="mt-1 text-sm text-muted-foreground">
-                    {CONTACT.hub} çıkışlı — Avrupa ve Anadolu Yakası 39 ilçenin tamamında yerinde servis.
-                  </p>
-                </div>
+            <div className="flex flex-col justify-between rounded-3xl border border-border bg-card p-8 shadow-xs">
+              <div>
+                <span className="inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-whatsapp/15 text-whatsapp">
+                  <MessageCircle className="h-6 w-6" />
+                </span>
+                <p className="mt-5 text-xs font-semibold tracking-[0.16em] text-muted-foreground uppercase">
+                  HIZLI WHATSAPP DESTEK
+                </p>
+                <h2 className="mt-2 text-2xl font-extrabold text-primary sm:text-3xl">
+                  WhatsApp'tan Yazın
+                </h2>
+                <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
+                  Arızanın fotoğrafını, kısa videosunu veya konumunuzu WhatsApp'tan paylaşın;
+                  yapılacak işlem ve ön fiyat bilgisini dakikalar içinde netleştirelim.
+                </p>
               </div>
-            </div>
-
-            <div className="rounded-2xl border border-border bg-surface-subtle p-6">
-              <div className="flex items-start gap-3">
-                <Clock className="mt-0.5 h-5 w-5 text-brand-orange" />
-                <div>
-                  <h2 className="text-sm font-bold text-primary">Çalışma Saatleri</h2>
-                  <p className="mt-1 text-sm text-muted-foreground">
-                    Hafta içi ve hafta sonu 24 saat acil servis hattı aktiftir.
-                  </p>
-                </div>
+              <div className="mt-8">
+                <a
+                  href={CONTACT.whatsappHref}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-whatsapp px-6 py-3.5 text-sm font-semibold text-whatsapp-foreground transition-opacity hover:opacity-90 sm:w-auto"
+                >
+                  <MessageCircle className="h-4 w-4" />
+                  WhatsApp'tan Yazın
+                </a>
               </div>
             </div>
           </div>
 
-          <div className="lg:col-span-7">
-            <form
-              onSubmit={handleSubmit}
-              className="rounded-2xl border border-border bg-card p-6 shadow-xs sm:p-8"
-            >
-              <h2 className="text-xl font-bold text-primary">WhatsApp ile Hızlı Servis Talebi</h2>
-              <p className="mt-1 text-sm text-muted-foreground">
-                Bilgilerinizi doldurun, hazır mesajla doğrudan WhatsApp hattımıza bağlanın.
+          <div className="mt-8 grid grid-cols-1 gap-4 md:grid-cols-3">
+            <div className="rounded-2xl border border-border bg-surface-subtle p-6">
+              <MapPin className="h-5 w-5 text-brand-orange" />
+              <h3 className="mt-3 text-sm font-bold text-primary">Servis Merkezi & Kapsam</h3>
+              <p className="mt-1.5 text-sm leading-relaxed text-muted-foreground">
+                {CONTACT.hub} çıkışlı — Avrupa ve Anadolu Yakası 39 ilçenin tamamında yerinde servis.
               </p>
+            </div>
 
-              <div className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2">
-                <div>
-                  <label htmlFor="name" className="block text-xs font-semibold text-foreground">
-                    Adınız Soyadınız *
-                  </label>
-                  <input
-                    id="name"
-                    type="text"
-                    value={name}
-                    onChange={(e) => setName(e.target.value)}
-                    placeholder="Örn. Ahmet Yılmaz"
-                    className="mt-1.5 w-full rounded-xl border border-input bg-background px-3.5 py-2.5 text-sm outline-none focus:ring-2 focus:ring-ring"
-                  />
-                </div>
-                <div>
-                  <label htmlFor="district" className="block text-xs font-semibold text-foreground">
-                    İlçe / Semt *
-                  </label>
-                  <input
-                    id="district"
-                    type="text"
-                    value={district}
-                    onChange={(e) => setDistrict(e.target.value)}
-                    placeholder="Örn. Kağıthane, Beşiktaş"
-                    className="mt-1.5 w-full rounded-xl border border-input bg-background px-3.5 py-2.5 text-sm outline-none focus:ring-2 focus:ring-ring"
-                  />
-                </div>
-              </div>
+            <div className="rounded-2xl border border-border bg-surface-subtle p-6">
+              <Clock className="h-5 w-5 text-brand-orange" />
+              <h3 className="mt-3 text-sm font-bold text-primary">Çalışma Saatleri</h3>
+              <p className="mt-1.5 text-sm leading-relaxed text-muted-foreground">
+                Hafta içi ve hafta sonu 7/24 acil servis hattı aktiftir. Planlı işler için aynı gün
+                randevu oluşturulur.
+              </p>
+            </div>
 
-              <div className="mt-4">
-                <label htmlFor="service" className="block text-xs font-semibold text-foreground">
-                  Hizmet Türü
-                </label>
-                <select
-                  id="service"
-                  value={service}
-                  onChange={(e) => setService(e.target.value)}
-                  className="mt-1.5 w-full rounded-xl border border-input bg-background px-3.5 py-2.5 text-sm outline-none focus:ring-2 focus:ring-ring"
-                >
-                  {SERVICES.map((s) => (
-                    <option key={s.id} value={s.shortTitle}>
-                      {s.title}
-                    </option>
-                  ))}
-                </select>
-              </div>
-
-              <div className="mt-4">
-                <label htmlFor="note" className="block text-xs font-semibold text-foreground">
-                  Kısa Açıklama (Opsiyonel)
-                </label>
-                <textarea
-                  id="note"
-                  rows={3}
-                  value={note}
-                  onChange={(e) => setNote(e.target.value)}
-                  placeholder="Sorunu kısaca tarif edebilirsiniz..."
-                  className="mt-1.5 w-full rounded-xl border border-input bg-background px-3.5 py-2.5 text-sm outline-none focus:ring-2 focus:ring-ring"
-                />
-              </div>
-
-              {error && <p className="mt-3 text-xs font-medium text-destructive">{error}</p>}
-              {sent && (
-                <p className="mt-3 flex items-center gap-1.5 text-xs font-medium text-whatsapp">
-                  <CheckCircle2 className="h-4 w-4" />
-                  WhatsApp penceresi hazırlandı.
-                </p>
-              )}
-
-              <button
-                type="submit"
-                className="mt-6 inline-flex w-full items-center justify-center gap-2 rounded-full bg-whatsapp px-6 py-3.5 text-sm font-semibold text-whatsapp-foreground transition-opacity hover:opacity-90"
-              >
-                <MessageCircle className="h-4 w-4" />
-                WhatsApp'tan Talebi Gönder
-              </button>
-            </form>
+            <div className="rounded-2xl border border-border bg-surface-subtle p-6">
+              <FileCheck2 className="h-5 w-5 text-brand-orange" />
+              <h3 className="mt-3 text-sm font-bold text-primary">Şeffaf & Faturalı Hizmet</h3>
+              <p className="mt-1.5 text-sm leading-relaxed text-muted-foreground">
+                İşe başlamadan önce yazılı fiyat paylaşılır; tüm işlemlerimiz garantili ve faturalı
+                olarak teslim edilir.
+              </p>
+            </div>
           </div>
         </div>
       </section>

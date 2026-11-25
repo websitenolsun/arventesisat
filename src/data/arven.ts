@@ -18,6 +18,12 @@ import workThermalLeakCheck from "@/assets/work-thermal-leak-check.jpg";
 import workConcealedCistern from "@/assets/work-concealed-cistern.jpg";
 import workRadiatorFlush from "@/assets/work-radiator-flush.jpg";
 import workHydrophoreRoom from "@/assets/work-hydrophore-room.jpg";
+import serviceRadiatorCleaning from "@/assets/service-radiator-cleaning.jpg";
+import serviceUnderfloorHeating from "@/assets/service-underfloor-heating.jpg";
+import serviceCascadeBoiler from "@/assets/service-cascade-boiler.jpg";
+import serviceBathroomRenovation from "@/assets/service-bathroom-renovation.jpg";
+import serviceNaturalGas from "@/assets/service-natural-gas.jpg";
+import serviceMainlineHydrophore from "@/assets/service-mainline-hydrophore.jpg";
 
 export const CONTACT = {
   phoneDisplay: "0542 438 61 05",
@@ -75,36 +81,101 @@ export const SERVICES: ServiceItem[] = [
     steps: ["Tıkanıklık noktasının kamera ile incelenmesi", "Robot spiral cihazla boruya zarar vermeden açma", "Akış testi ve tekrar tıkanmaya karşı kontrol"],
   },
   {
-    id: "tuvalet-banyo",
-    slug: "banyo-mutfak-tesisati",
-    title: "Banyo & Mutfak Tesisat Yenileme",
-    shortTitle: "Tuvalet & Banyo Tesisatı",
-    image: serviceBathroom.url,
+    id: "petek-temizligi",
+    slug: "petek-temizligi",
+    title: "Makineli Petek Temizliği",
+    shortTitle: "Petek Temizliği",
+    image: serviceRadiatorCleaning,
     summary:
-      "Gömme rezervuar, klozet, batarya ve banyo gider tesisatlarında garantili montaj ve yenileme hizmeti sunuyoruz.",
+      "Peteklerin altı soğuk kalıyorsa özel yıkama makinesi ve koruyucu kimyasallarla sökmeden, evi kirletmeden temizliyoruz.",
     details:
-      "Banyo ve mutfak tadilatlarında temiz su ve pis su altyapısını sıfırdan modern standartlarda kuruyoruz. Gömme rezervuar tamiri, batarya değişimi ve vitrifiye montajlarını basınç testinden geçirerek fayansçıya hazır teslim ediyoruz.",
-    highlights: ["Gömme rezervuar tamiri", "Vitrifiye ve batarya montajı", "Komple temiz ve pis su yenileme", "Basınç testi ile teslim"],
-    steps: ["Mevcut tesisat keşfi ve hat planlaması", "PPRC ve pis su hatlarının standartlara uygun montajı", "Basınç testi ve temiz teslimat"],
+      "Kalorifer ve kombi hatlarında zamanla biriken çamur, kireç ve tortu ısınma verimini ciddi şekilde düşürür. Çift yönlü yıkama makinesiyle tüm petekleri ve tesisat hattını temizleyerek homojen ısınma ve doğalgaz tasarrufu sağlıyoruz.",
+    highlights: ["Petekleri sökmeden makineli yıkama", "Doğalgaz faturasında tasarruf", "Termal ısı dağılımı kontrolü", "Evi kirletmeden temiz işlem"],
+    steps: ["Termal kamera ile petek ısı dağılımı kontrolü", "Makine ile hat ve petek içi tortu temizliği", "Koruyucu sıvı eklenmesi ve hava alma işlemi"],
   },
   {
     id: "kombi-tesisati",
     slug: "kombi-kalorifer-tesisati",
-    title: "Kombi, Kaskad & Yerden Isıtma",
-    shortTitle: "Kombi Tesisatı",
+    title: "Kombi & Kalorifer Tesisatı",
+    shortTitle: "Kombi & Kalorifer",
     image: serviceBoiler.url,
     summary:
-      "Kombi montajı, kaskad kazan dairesi kurulumu, yerden ısıtma ve petek tesisatı uygulamalarını mühendislik standardında yapıyoruz.",
+      "Kombi montajı, radyatör hattı çekimi, termostatik vana ve kalorifer tesisatı yenileme işlemlerini garantili yapıyoruz.",
     details:
-      "Konut, rezidans ve ticari yapılarda kombi bağlantısı, çoklu kaskad kazan dairesi, PEX yerden ısıtma ve kollektör sistemlerini projelendirip uyguluyoruz. Bağımsız marka/model önerisiyle ihtiyacınıza en uygun çözümü sunuyoruz.",
-    highlights: ["Kaskad kazan dairesi kurulumu", "Yerden ısıtma ve kollektör", "Kombi ve radyatör bağlantısı", "Doğalgaz hattı uyumlu çalışma"],
-    steps: ["Isı ihtiyacına göre sistem ve ekipman planı", "Kombi, kaskad veya yerden ısıtma montajı", "Devreye alma, balans ayarı ve sızdırmazlık testi"],
+      "Yeni kombi kurulumu, mevcut kombinin yer değişimi, radyatör bağlantıları ve kollektör düzenlemelerini marka bağımsız uzmanlıkla uyguluyoruz. İhtiyacınıza uygun doğru kapasite ve temiz montajla verimli ısınma sağlıyoruz.",
+    highlights: ["Kombi montajı ve yer değişimi", "Radyatör ve havlupan bağlantısı", "Termostatik vana uygulaması", "Basınç ve sızdırmazlık testi"],
+    steps: ["Isı ihtiyacına göre sistem ve hat planlaması", "Kombi ve kalorifer hattının montajı", "Devreye alma, balans ayarı ve sızdırmazlık testi"],
+  },
+  {
+    id: "yerden-isitma",
+    slug: "yerden-isitma",
+    title: "Yerden Isıtma Sistemleri",
+    shortTitle: "Yerden Isıtma",
+    image: serviceUnderfloorHeating,
+    summary:
+      "PEX boru döşeme, yalıtım straforu, kollektör montajı ve oda termostatlı yerden ısıtma sistemleri kuruyoruz.",
+    details:
+      "Yeni inşaat ve kapsamlı tadilatlarda oksijen bariyerli PEX borularla yüksek verimli yerden ısıtma tesisatı uyguluyoruz. Oda bazlı kollektör bağlantısı ve şap öncesi basınç testiyle uzun ömürlü konfor sunuyoruz.",
+    highlights: ["Oksijen bariyerli PEX borulama", "Paslanmaz kollektör ve debi ayarı", "Şap öncesi 6 bar basınç testi", "Oda termostatı altyapısı"],
+    steps: ["Isı kaybı ve oda bazlı hat projelendirmesi", "Yalıtım serimi, PEX döşeme ve kollektör montajı", "Şap öncesi basınç testi ve devreye alma"],
+  },
+  {
+    id: "kaskad-kazan",
+    slug: "kaskad-kazan-dairesi",
+    title: "Kaskad & Kazan Dairesi Kurulumu",
+    shortTitle: "Kaskad & Kazan Dairesi",
+    image: serviceCascadeBoiler,
+    summary:
+      "Apartman, site, plaza ve ticari yapılar için çoklu kaskad kombi ve merkezi kazan dairesi sistemleri kuruyoruz.",
+    details:
+      "Yüksek ısıtma ihtiyacı olan binalarda eşanjörlü, sirkülasyon pompalı ve otomatik kontrollü kaskad kazan dairelerini mühendislik standartlarında kurup yeniliyoruz.",
+    highlights: ["Çoklu kaskad kombi sistemleri", "Denge kabı ve pompa grubu montajı", "İzolasyonlu çelik/PPRC kollektör", "Merkezi sistem dönüşümü"],
+    steps: ["Bina ısı yükü ve kazan dairesi keşfi", "Kaskad cihaz, kollektör ve pompa grubu montajı", "Otomasyon ayarı, test ve devreye alma"],
+  },
+  {
+    id: "klozet-rezervuar",
+    slug: "klozet-rezervuar-tamiri",
+    title: "Klozet & Gömme Rezervuar Tamiri",
+    shortTitle: "Klozet & Rezervuar",
+    image: serviceBathroom.url,
+    summary:
+      "Gömme rezervuar iç takım arızası, su kaçıran sifon ve klozet montajlarında orijinal yedek parçayla çözüm sunuyoruz.",
+    details:
+      "Geberit, Vitra, Grohe, Kale ve tüm markaların gömme rezervuar iç takım, şamandıra, boşaltma grubu ve kumanda paneli tamirlerini kırmadan yapıyoruz. Yeni klozet ve asma klozet montajlarını sızdırmaz şekilde teslim ediyoruz.",
+    highlights: ["Tüm marka gömme rezervuar tamiri", "Su kaçıran iç takım değişimi", "Asma ve yer tipi klozet montajı", "Orijinal yedek parça garantisi"],
+    steps: ["Arızalı iç takım veya conta noktasının tespiti", "Kırmadan kumanda panelinden parça değişimi", "Dolum, boşaltma ve sızdırmazlık testi"],
+  },
+  {
+    id: "musluk-batarya",
+    slug: "musluk-batarya-tamiri",
+    title: "Musluk & Batarya Tamiri ve Montajı",
+    shortTitle: "Musluk & Batarya",
+    image: serviceMaintenance.url,
+    summary:
+      "Damlatan musluk, lavabo ve mutfak bataryası, ankastre duş seti ve taharet musluğu değişimini hızla yapıyoruz.",
+    details:
+      "Sürekli damlatan bataryalar hem su faturasını yükseltir hem de tezgah ve dolaplarda rutubete yol açar. Kartuş değişimi, yeni batarya montajı, ara musluk ve fleks hortum yenileme işlemlerini tek ziyarette çözüyoruz.",
+    highlights: ["Lavabo ve eviye batarya montajı", "Ankastre duş bataryası tamiri", "Ara musluk ve fleks değişimi", "Su tasarruflu kartuş yenileme"],
+    steps: ["Mevcut batarya ve bağlantı hatlarının kontrolü", "Sızdırmaz yeni batarya veya kartuş montajı", "Sıcak-soğuk basınç ve damlama testi"],
+  },
+  {
+    id: "banyo-mutfak",
+    slug: "banyo-mutfak-tesisati",
+    title: "Banyo & Mutfak Tesisat Yenileme",
+    shortTitle: "Banyo & Mutfak Yenileme",
+    image: serviceBathroomRenovation,
+    summary:
+      "Tadilat süreçlerinde temiz su ve pis su altyapısını sıfırdan yenileyip fayansçıya basınç testli teslim ediyoruz.",
+    details:
+      "Banyo ve mutfak yenilemelerinde çürümüş galvaniz veya eski plastik boruları PPRC ve sessiz pimaş hatlarla değiştiriyoruz. Duş gideri, çamaşır/bulaşık makinesi çıkışları ve tüm vitrifiye altyapısını eksiksiz hazırlıyoruz.",
+    highlights: ["Komple temiz ve pis su yenileme", "Gömme duş ve lineer süzgeç altyapısı", "Sessiz pimaş gider uygulaması", "Fayans öncesi basınç testi"],
+    steps: ["Tadilat planına göre tesisat çıkışı işaretleme", "Temiz su ve pis su hatlarının sıfırdan döşenmesi", "Basınç testi ve temiz teslimat"],
   },
   {
     id: "tesisat-tamiri",
     slug: "acil-tesisat-tamiri",
-    title: "Acil Tesisat Tamiri & Su Hatları",
-    shortTitle: "Tesisat Tamiri",
+    title: "Acil Boru & Su Hattı Tamiri",
+    shortTitle: "Acil Boru Tamiri",
     image: servicePipe.url,
     summary:
       "Patlak boru, vana değişimi, su basıncı sorunları ve acil arızalarda hızlı müdahale ekibimizle yanınızdayız.",
@@ -114,17 +185,57 @@ export const SERVICES: ServiceItem[] = [
     steps: ["Telefonda acil vana kapatma yönlendirmesi", "En yakın saha ekibinin hızlı yönlendirilmesi", "Kalıcı parça değişimi ve basınç kontrolü"],
   },
   {
-    id: "tesisat-bakimi",
-    slug: "petek-temizligi-bakim",
-    title: "Petek Temizliği & Tesisat Bakımı",
-    shortTitle: "Petek Temizliği & Bakım",
-    image: serviceMaintenance.url,
+    id: "dogalgaz-tesisati",
+    slug: "dogalgaz-tesisati",
+    title: "Doğalgaz Tesisatı & Kaçak Kontrolü",
+    shortTitle: "Doğalgaz Tesisatı",
+    image: serviceNaturalGas,
     summary:
-      "Periyodik termal kontrol, tesisat temizliği ve sistem verimlilik bakımlarıyla arızaları oluşmadan önlüyoruz.",
+      "Ocak ve kombi doğalgaz hattı bağlantısı, vana yenileme, fleks değişimi ve dijital dedektörle gaz kaçağı kontrolü.",
     details:
-      "Peteklerin üstü sıcak altı soğuk kalıyorsa hattın içinde biriken çamur ve tortu verimi düşürüyor demektir. Özel yıkama makinesi ve koruyucu kimyasallarla petekleri sökmeden temizleyip homojen ısınma sağlıyoruz.",
-    highlights: ["Makineli ve ilaçlı petek temizliği", "Doğalgaz faturasında tasarruf", "Termal sistem verimlilik kontrolü", "Evi kirletmeden temiz işlem"],
-    steps: ["Termal kamera ile petek ısı dağılımı kontrolü", "Makine ile hat ve petek içi tortu temizliği", "Koruyucu sıvı eklenmesi ve hava alma işlemi"],
+      "Ev ve iş yerlerinde doğalgaz hattı tadilatı, ocak ve kombi bağlantıları ile sızdırmazlık kontrollerini güvenlik standartlarına uygun şekilde gerçekleştiriyoruz. Dijital gaz dedektörü ile tüm ek yerlerini test ediyoruz.",
+    highlights: ["Dijital gaz kaçağı kontrolü", "Ocak ve kombi fleks bağlantısı", "Doğalgaz vana değişimi", "Güvenlik standartlarına tam uyum"],
+    steps: ["Hat ve bağlantı noktalarının dedektörle kontrolü", "Standartlara uygun vana/fleks veya hat uygulaması", "Sızdırmazlık testi ve güvenli teslim"],
+  },
+  {
+    id: "ana-hat-hidrofor",
+    slug: "ana-hat-hidrofor",
+    title: "Ana Hat & Hidrofor Sistemleri",
+    shortTitle: "Ana Hat & Hidrofor",
+    image: serviceMainlineHydrophore,
+    summary:
+      "Bina ana su kolonu yenileme, hidrofor kurulumu, genleşme tankı ve su deposu bağlantılarını projeli yapıyoruz.",
+    details:
+      "Apartman ve sitelerde su basıncı düşüklüğü veya eskiyen ana kolon boruları için komple PPRC ana hat yenileme ve sessiz hidrofor basınçlandırma sistemleri kuruyoruz.",
+    highlights: ["Bina ana kolon hattı yenileme", "Hidrofor ve pompa grubu montajı", "Su deposu ve şamandıra sistemi", "Apartman ve site yönetimine faturalı"],
+    steps: ["Bina su tüketimi ve basınç keşfi", "Ana kolon veya hidrofor grubunun montajı", "Basınç ayarı, test ve yönetime teslim"],
+  },
+];
+
+export const PROCESS_STEPS = [
+  {
+    step: "01",
+    title: "Hızlı İletişim & Ön Bilgi",
+    description:
+      "7/24 telefon veya WhatsApp üzerinden sorunu dinliyor, acil durumlarda ilk güvenlik yönlendirmesini yapıyoruz.",
+  },
+  {
+    step: "02",
+    title: "Cihazla Noktasal Keşif",
+    description:
+      "Termal kamera, akustik dinleme ve kanal kamerası ile gereksiz kırım yapmadan arızanın yerini netleştiriyoruz.",
+  },
+  {
+    step: "03",
+    title: "İşlem Öncesi Yazılı Fiyat",
+    description:
+      "Yapılacak işi kalem kalem anlatıp başlamadan net fiyat veriyoruz. Onayınız olmadan hiçbir ek işlem yapılmaz.",
+  },
+  {
+    step: "04",
+    title: "Garantili & Faturalı Teslim",
+    description:
+      "Onarım sonrası basınç ve akış testlerini tamamlıyor, ortamı temiz bırakıp faturalı şekilde teslim ediyoruz.",
   },
 ];
 

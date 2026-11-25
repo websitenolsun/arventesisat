@@ -38,13 +38,22 @@ export function SiteLayout({ children }: { children: ReactNode }) {
             ))}
           </nav>
 
-          <div className="hidden items-center gap-3 lg:flex">
+          <div className="hidden items-center gap-2.5 lg:flex">
             <a
               href={CONTACT.phoneHref}
-              className="inline-flex items-center gap-2 rounded-full bg-brand-orange px-5 py-2.5 text-sm font-semibold text-brand-orange-foreground shadow-sm transition-opacity hover:opacity-90"
+              className="inline-flex items-center gap-2 rounded-full bg-brand-orange px-4 py-2.5 text-sm font-semibold text-brand-orange-foreground shadow-sm transition-opacity hover:opacity-90"
             >
               <Phone className="h-4 w-4" />
-              {CONTACT.phoneDisplay}
+              Hemen Ara
+            </a>
+            <a
+              href={CONTACT.whatsappHref}
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex items-center gap-2 rounded-full bg-whatsapp px-4 py-2.5 text-sm font-semibold text-whatsapp-foreground shadow-sm transition-opacity hover:opacity-90"
+            >
+              <MessageCircle className="h-4 w-4" />
+              WhatsApp'tan Yazın
             </a>
           </div>
 
@@ -105,13 +114,18 @@ export function SiteLayout({ children }: { children: ReactNode }) {
             <div>
               <h3 className="text-sm font-bold text-primary">Hizmetlerimiz</h3>
               <ul className="mt-3 space-y-2 text-sm text-muted-foreground">
-                {SERVICES.map((s) => (
+                {SERVICES.slice(0, 6).map((s) => (
                   <li key={s.id}>
                     <Link to="/hizmetler/$slug" params={{ slug: s.slug }} className="hover:text-primary">
                       {s.shortTitle}
                     </Link>
                   </li>
                 ))}
+                <li>
+                  <Link to="/hizmetler" className="font-medium text-primary hover:underline">
+                    Tüm {SERVICES.length} Hizmet →
+                  </Link>
+                </li>
               </ul>
             </div>
 

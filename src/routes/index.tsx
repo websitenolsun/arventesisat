@@ -15,7 +15,9 @@ import {
 import {
   ASSETS,
   CONTACT,
+  FAQS,
   PRIORITY_AREAS,
+  PROCESS_STEPS,
   REVIEWS,
   SERVICES,
 } from "@/data/arven";
@@ -154,14 +156,50 @@ function Index() {
                   />
                 </div>
                 <div className="flex flex-1 items-center justify-between gap-2 px-4 py-3">
-                  <h3 className="text-base font-bold leading-snug text-primary sm:text-lg">
-                    {service.shortTitle}
-                  </h3>
+                  <div>
+                    <h3 className="text-base font-bold leading-snug text-primary">
+                      {service.shortTitle}
+                    </h3>
+                    <p className="mt-1 line-clamp-2 text-xs text-muted-foreground">
+                      {service.summary}
+                    </p>
+                  </div>
                   <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-primary/25 text-primary transition-colors group-hover:border-brand-orange group-hover:bg-brand-orange group-hover:text-brand-orange-foreground">
                     <ArrowRight className="h-4 w-4" />
                   </span>
                 </div>
               </Link>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* How We Work - 4 Step Process */}
+      <section className="border-t border-border bg-background py-14 sm:py-20">
+        <div className="mx-auto max-w-6xl px-4 sm:px-6">
+          <div className="max-w-2xl">
+            <p className="text-xs font-semibold tracking-[0.18em] text-brand-orange uppercase">
+              NASIL ÇALIŞIYORUZ?
+            </p>
+            <h2 className="mt-2 text-2xl font-bold tracking-tight text-primary sm:text-4xl">
+              İlk aramadan temiz teslimata 4 net adım
+            </h2>
+          </div>
+
+          <div className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            {PROCESS_STEPS.map((item) => (
+              <div
+                key={item.step}
+                className="rounded-2xl border border-border bg-surface-subtle p-6"
+              >
+                <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-primary text-sm font-extrabold text-primary-foreground">
+                  {item.step}
+                </span>
+                <h3 className="mt-4 text-base font-bold text-primary">{item.title}</h3>
+                <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+                  {item.description}
+                </p>
+              </div>
             ))}
           </div>
         </div>
@@ -295,6 +333,40 @@ function Index() {
                   {area.description}
                 </p>
               </Link>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* FAQ Section */}
+      <section className="border-t border-border bg-background py-14 sm:py-20">
+        <div className="mx-auto max-w-6xl px-4 sm:px-6">
+          <div className="flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-end">
+            <div>
+              <p className="text-xs font-semibold tracking-[0.18em] text-muted-foreground uppercase">
+                SIKÇA SORULAN SORULAR
+              </p>
+              <h2 className="mt-2 text-2xl font-bold tracking-tight text-primary sm:text-4xl">
+                Aramadan önce merak edilenler
+              </h2>
+            </div>
+            <Link
+              to="/hakkimizda"
+              className="inline-flex items-center gap-1.5 text-sm font-semibold text-primary hover:text-brand-orange"
+            >
+              Hakkımızda & Tüm Bilgiler <ArrowRight className="h-4 w-4" />
+            </Link>
+          </div>
+
+          <div className="mt-8 grid grid-cols-1 gap-4 md:grid-cols-2">
+            {FAQS.map((item) => (
+              <div
+                key={item.q}
+                className="rounded-2xl border border-border bg-surface-subtle p-6"
+              >
+                <h3 className="text-base font-bold text-primary">{item.q}</h3>
+                <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{item.a}</p>
+              </div>
             ))}
           </div>
         </div>
