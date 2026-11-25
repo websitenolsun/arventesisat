@@ -81,21 +81,34 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Lovable App" },
-      { name: "description", content: "Lovable Generated Project" },
-      { name: "author", content: "Lovable" },
-      { property: "og:title", content: "Lovable App" },
-      { property: "og:description", content: "Lovable Generated Project" },
+      { title: "Arven Tesisat | Kırmadan Su Kaçağı Tespiti & Profesyonel Tesisat" },
+      {
+        name: "description",
+        content:
+          "İstanbul Avrupa Yakası'nda termal kamera ve akustik dinleme ile kırmadan su kaçağı tespiti, tıkanıklık açma, kombi ve yerden ısıtma tesisatı.",
+      },
+      { name: "author", content: "Arven Tesisat" },
+      { property: "og:title", content: "Arven Tesisat | Kırmadan Su Kaçağı Tespiti" },
+      {
+        property: "og:description",
+        content:
+          "İstanbul Avrupa Yakası'nda 7/24 profesyonel su tesisatı, kaskad kazan dairesi ve yerden ısıtma çözümleri.",
+      },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:site", content: "@Lovable" },
     ],
     links: [
       {
         rel: "stylesheet",
         href: appCss,
       },
-      { rel: "icon", href: "/favicon.ico", type: "image/x-icon" },
+      { rel: "preconnect", href: "https://fonts.googleapis.com" },
+      { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
+      {
+        rel: "stylesheet",
+        href: "https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..700&family=Outfit:wght@500;600;700;800&display=swap",
+      },
+      { rel: "icon", href: "/favicon.png", type: "image/png" },
     ],
   }),
   shellComponent: RootShell,
@@ -106,7 +119,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
 
 function RootShell({ children }: { children: ReactNode }) {
   return (
-    <html lang="en">
+    <html lang="tr" className="scroll-smooth">
       <head>
         <HeadContent />
       </head>
