@@ -20,8 +20,8 @@ export function SiteLayout({ children }: { children: ReactNode }) {
     <div className="flex min-h-screen flex-col bg-background pb-16 text-foreground md:pb-0">
       <header className="sticky top-0 z-40 border-b border-header-border bg-header-glass text-header-foreground shadow-(--shadow-header) backdrop-blur-xl">
         <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:h-20 sm:px-6">
-          <Link to="/" className="flex shrink-0 items-center rounded-lg bg-logo-surface px-2.5 py-1.5" onClick={() => setMenuOpen(false)}>
-            <img src={ASSETS.logo} alt="Arven Tesisat" className="h-10 w-auto object-contain sm:h-12" />
+          <Link to="/" className="flex shrink-0 items-center py-1.5" onClick={() => setMenuOpen(false)}>
+            <img src={ASSETS.headerLogo} alt="Arven Tesisat" className="h-auto w-40 object-contain sm:w-44" />
           </Link>
 
           <nav className="hidden items-center gap-4 xl:gap-6 lg:flex">

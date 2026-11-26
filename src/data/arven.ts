@@ -1,4 +1,5 @@
 import arvenLogo from "@/assets/arven-logo.png.asset.json";
+import headerLogo from "@/assets/arven-header-logo.png.asset.json";
 import heroThermal from "@/assets/hero-thermal-camera.png.asset.json";
 import serviceLeak from "@/assets/service-leak-detection.webp.asset.json";
 import serviceDrain from "@/assets/service-drain-cleaning.webp.asset.json";
@@ -38,6 +39,7 @@ export const CONTACT = {
 
 export const ASSETS = {
   logo: arvenLogo.url,
+  headerLogo: headerLogo.url,
   hero: heroThermal.url,
 };
 

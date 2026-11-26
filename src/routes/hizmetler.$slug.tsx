@@ -58,20 +58,6 @@ function HizmetDetay() {
               <img src={service.image} alt={service.title} className="h-72 w-full object-cover sm:h-96" />
             </div>
 
-            <h2 className="mt-10 text-xl font-bold text-primary">Nasıl Çalışıyoruz?</h2>
-            <ol className="mt-4 space-y-3">
-              {service.steps.map((step, index) => (
-                <li
-                  key={step}
-                  className="flex items-start gap-3 rounded-xl border border-border bg-surface-subtle p-4"
-                >
-                  <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-primary text-xs font-bold text-primary-foreground">
-                    {index + 1}
-                  </span>
-                  <span className="text-sm font-medium text-foreground">{step}</span>
-                </li>
-              ))}
-            </ol>
           </div>
 
           <aside className="lg:col-span-5">

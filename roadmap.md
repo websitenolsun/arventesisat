@@ -1,6 +1,6 @@
-# Website refinements
+# Requested corrections
 
-- [x] Style the shared glass header and mobile call button.
-- [x] Relax the main headline and remove the two requested homepage sections.
-- [x] Simplify and refine the contact page.
-- [x] Verify desktop/mobile appearance and navigation.
+- [x] Remove working steps from every service detail page and restore them after the homepage services.
+- [x] Remove the white logo background and keep the logo readable on the shared glass header.
+- [x] Restore the translucent blue contact heading band.
+- [x] Verify the corrected pages on desktop and mobile.

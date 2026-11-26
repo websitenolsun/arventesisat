@@ -27,10 +27,10 @@ export const Route = createFileRoute("/iletisim")({
 function IletisimPage() {
   return (
     <>
-      <section className="border-b border-border bg-surface-subtle py-10 sm:py-14">
+      <section className="border-b border-header-border bg-page-heading-glass py-10 text-page-heading-foreground backdrop-blur-xl sm:py-14">
         <div className="mx-auto max-w-6xl px-4 sm:px-6">
           <span className="mb-5 block h-1 w-10 rounded-full bg-brand-orange" aria-hidden="true" />
-          <h1 className="text-4xl font-semibold leading-tight tracking-normal text-primary sm:text-5xl">İletişim</h1>
+          <h1 className="text-4xl font-semibold leading-tight tracking-normal sm:text-5xl">İletişim</h1>
         </div>
       </section>
 

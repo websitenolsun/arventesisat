@@ -30,3 +30,4 @@ use the editor.
 <!-- LOVABLE:END -->
 
 - Keep shared header surface roles in global semantic tokens and use the Button component for its controls, so glass styling and interaction states remain consistent across pages.
+- Use a separate transparent light-ink logo asset for the dark shared header and retain the original logo for light surfaces, so both remain legible without a background plate.

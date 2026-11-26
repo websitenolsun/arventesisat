@@ -16,6 +16,7 @@ import {
   CONTACT,
   FAQS,
   PRIORITY_AREAS,
+  PROCESS_STEPS,
   REVIEWS,
   SERVICES,
 } from "@/data/arven";
@@ -169,6 +170,22 @@ function Index() {
               </Link>
             ))}
           </div>
+        </div>
+      </section>
+
+      <section className="border-t border-border py-14 sm:py-20">
+        <div className="mx-auto max-w-6xl px-4 sm:px-6">
+          <h2 className="text-2xl font-bold text-primary sm:text-4xl">Nasıl Çalışıyoruz?</h2>
+          <p className="mt-3 text-base text-muted-foreground">İlk aramadan temiz teslimata 4 net adım</p>
+          <ol className="mt-8 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
+            {PROCESS_STEPS.map((item) => (
+              <li key={item.step} className="border-t border-border pt-5">
+                <span className="text-2xl font-semibold text-brand-orange">{item.step}</span>
+                <h3 className="mt-4 text-base font-bold text-primary">{item.title}</h3>
+                <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{item.description}</p>
+              </li>
+            ))}
+          </ol>
         </div>
       </section>
 
