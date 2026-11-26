@@ -8,7 +8,6 @@ import {
   MapPin,
   MessageCircle,
   Phone,
-  ScanSearch,
   ShieldCheck,
   Star,
 } from "lucide-react";
@@ -17,7 +16,6 @@ import {
   CONTACT,
   FAQS,
   PRIORITY_AREAS,
-  PROCESS_STEPS,
   REVIEWS,
   SERVICES,
 } from "@/data/arven";
@@ -69,9 +67,9 @@ function Index() {
             <p className="text-xs font-semibold tracking-[0.18em] text-brand-orange uppercase">
               KAĞITHANE ÇIKIŞLI · İSTANBUL 39 İLÇE 7/24 SERVİS
             </p>
-            <h1 className="mt-3 text-4xl font-extrabold leading-[1.08] tracking-tight text-primary-foreground sm:text-6xl">
+            <h1 className="mt-3 text-4xl font-bold leading-[1.18] tracking-normal text-primary-foreground sm:text-6xl">
               <span className="block font-medium text-primary-foreground/95">Su Kaçağı mı Var?</span>
-              <span className="mt-1 block">Kırmadan</span>
+              <span className="mt-1 block font-semibold tracking-normal">Kırmadan</span>
               <span className="block text-brand-orange">Tespit Ediyoruz</span>
             </h1>
             <p className="mt-5 max-w-md text-base leading-relaxed text-primary-foreground/90 sm:text-lg">
@@ -170,79 +168,6 @@ function Index() {
                 </div>
               </Link>
             ))}
-          </div>
-        </div>
-      </section>
-
-      {/* How We Work - 4 Step Process */}
-      <section className="border-t border-border bg-background py-14 sm:py-20">
-        <div className="mx-auto max-w-6xl px-4 sm:px-6">
-          <div className="max-w-2xl">
-            <p className="text-xs font-semibold tracking-[0.18em] text-brand-orange uppercase">
-              NASIL ÇALIŞIYORUZ?
-            </p>
-            <h2 className="mt-2 text-2xl font-bold tracking-tight text-primary sm:text-4xl">
-              İlk aramadan temiz teslimata 4 net adım
-            </h2>
-          </div>
-
-          <div className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            {PROCESS_STEPS.map((item) => (
-              <div
-                key={item.step}
-                className="rounded-2xl border border-border bg-surface-subtle p-6"
-              >
-                <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-primary text-sm font-extrabold text-primary-foreground">
-                  {item.step}
-                </span>
-                <h3 className="mt-4 text-base font-bold text-primary">{item.title}</h3>
-                <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-                  {item.description}
-                </p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Approach / Why Arven */}
-      <section className="border-y border-border bg-surface-subtle py-14 sm:py-20">
-        <div className="mx-auto max-w-6xl px-4 sm:px-6">
-          <div className="max-w-2xl">
-            <p className="text-xs font-semibold tracking-[0.18em] text-brand-orange uppercase">
-              ARVEN TESİSAT FARKI
-            </p>
-            <h2 className="mt-2 text-2xl font-bold tracking-tight text-primary sm:text-4xl">
-              Sorunu kapatan değil, kökünden çözen yaklaşım
-            </h2>
-            <p className="mt-3 text-base text-muted-foreground">
-              15 yıllık saha deneyimi, modern cihazlar, işe başlamadan yazılı fiyat ve faturalı
-              çalışma disiplini.
-            </p>
-          </div>
-
-          <div className="mt-8 grid grid-cols-1 gap-5 md:grid-cols-2">
-            <div className="rounded-2xl border border-border bg-card p-6 shadow-xs sm:p-8">
-              <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-primary/10 text-primary">
-                <ScanSearch className="h-6 w-6" />
-              </div>
-              <h3 className="mt-4 text-xl font-bold text-primary">1. Tahripsiz Noktasal Tespit</h3>
-              <p className="mt-2 text-sm leading-relaxed text-muted-foreground sm:text-base">
-                Termal kamera ve akustik dinleme cihazlarıyla duvar, zemin ya da fayans kırmadan
-                kaçağın tam yerini tespit ediyor, yalnızca gerekli tek noktadan onarım yapıyoruz.
-              </p>
-            </div>
-
-            <div className="rounded-2xl border border-border bg-card p-6 shadow-xs sm:p-8">
-              <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-brand-orange/15 text-brand-orange">
-                <FileCheck2 className="h-6 w-6" />
-              </div>
-              <h3 className="mt-4 text-xl font-bold text-primary">2. Şeffaf ve Faturalı Fiyatlandırma</h3>
-              <p className="mt-2 text-sm leading-relaxed text-muted-foreground sm:text-base">
-                İşe başlamadan önce yapılacak tüm işlemleri netleştirip yazılı fiyat veriyoruz.
-                Sürpriz ücret, gereksiz parça satışı yok; tüm işlemlerimiz faturalı ve garantilidir.
-              </p>
-            </div>
           </div>
         </div>
       </section>

@@ -2,6 +2,7 @@ import { useState, type ReactNode } from "react";
 import { Link } from "@tanstack/react-router";
 import { Clock, MapPin, Menu, MessageCircle, Phone, X } from "lucide-react";
 import { ASSETS, CONTACT, PRIORITY_AREAS, SERVICES } from "@/data/arven";
+import { Button } from "@/components/ui/button";
 
 const NAV_LINKS = [
   { to: "/" as const, label: "Ana Sayfa" },
@@ -17,20 +18,20 @@ export function SiteLayout({ children }: { children: ReactNode }) {
 
   return (
     <div className="flex min-h-screen flex-col bg-background pb-16 text-foreground md:pb-0">
-      <header className="sticky top-0 z-40 border-b border-border/80 bg-background/95 backdrop-blur-md">
+      <header className="sticky top-0 z-40 border-b border-header-border bg-header-glass text-header-foreground shadow-(--shadow-header) backdrop-blur-xl">
         <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:h-20 sm:px-6">
-          <Link to="/" className="flex items-center" onClick={() => setMenuOpen(false)}>
+          <Link to="/" className="flex shrink-0 items-center rounded-lg bg-logo-surface px-2.5 py-1.5" onClick={() => setMenuOpen(false)}>
             <img src={ASSETS.logo} alt="Arven Tesisat" className="h-10 w-auto object-contain sm:h-12" />
           </Link>
 
-          <nav className="hidden items-center gap-6 lg:flex">
+          <nav className="hidden items-center gap-4 xl:gap-6 lg:flex">
             {NAV_LINKS.map((item) => (
               <Link
                 key={item.to}
                 to={item.to}
                 activeOptions={{ exact: item.to === "/" }}
-                activeProps={{ className: "text-primary font-semibold" }}
-                inactiveProps={{ className: "text-foreground/75 hover:text-primary" }}
+                activeProps={{ className: "text-brand-orange font-semibold" }}
+                inactiveProps={{ className: "text-header-foreground/85 hover:text-brand-orange" }}
                 className="text-sm font-medium transition-colors"
               >
                 {item.label}
@@ -39,54 +40,60 @@ export function SiteLayout({ children }: { children: ReactNode }) {
           </nav>
 
           <div className="hidden items-center gap-2.5 lg:flex">
+            <Button asChild className="h-10 rounded-full bg-brand-orange text-brand-orange-foreground hover:bg-brand-orange/90">
             <a
               href={CONTACT.phoneHref}
-              className="inline-flex items-center gap-2 rounded-full bg-brand-orange px-4 py-2.5 text-sm font-semibold text-brand-orange-foreground shadow-sm transition-opacity hover:opacity-90"
             >
               <Phone className="h-4 w-4" />
               Hemen Ara
             </a>
+            </Button>
+            <Button asChild className="h-10 rounded-full bg-whatsapp text-whatsapp-foreground hover:bg-whatsapp/90">
             <a
               href={CONTACT.whatsappHref}
               target="_blank"
               rel="noreferrer"
-              className="inline-flex items-center gap-2 rounded-full bg-whatsapp px-4 py-2.5 text-sm font-semibold text-whatsapp-foreground shadow-sm transition-opacity hover:opacity-90"
             >
               <MessageCircle className="h-4 w-4" />
               WhatsApp'tan Yazın
             </a>
+            </Button>
           </div>
 
           <div className="flex items-center gap-2.5 lg:hidden">
+            <Button asChild size="icon" className="h-10 w-10 rounded-full bg-brand-orange text-brand-orange-foreground hover:bg-brand-orange/90">
             <a
               href={CONTACT.phoneHref}
               aria-label="Hemen Ara"
-              className="flex h-10 w-10 items-center justify-center rounded-full border border-border bg-background text-primary shadow-xs"
             >
               <Phone className="h-4 w-4" />
             </a>
-            <button
+            </Button>
+            <Button
               type="button"
-              aria-label="Menüyü aç"
+              variant="ghost"
+              size="icon"
+              aria-label={menuOpen ? "Menüyü kapat" : "Menüyü aç"}
+              aria-expanded={menuOpen}
               onClick={() => setMenuOpen((prev) => !prev)}
-              className="flex h-10 w-10 items-center justify-center rounded-lg text-primary"
+              className="h-10 w-10 text-header-foreground hover:bg-header-foreground/10 hover:text-header-foreground [&_svg]:size-6"
             >
               {menuOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
-            </button>
+            </Button>
           </div>
         </div>
 
         {menuOpen && (
-          <div className="border-t border-border bg-background px-4 py-4 lg:hidden">
+          <div className="border-t border-header-border px-4 py-4 lg:hidden">
             <nav className="flex flex-col gap-1.5">
               {NAV_LINKS.map((item) => (
                 <Link
                   key={item.to}
                   to={item.to}
                   activeOptions={{ exact: item.to === "/" }}
-                  activeProps={{ className: "bg-accent text-primary font-semibold" }}
+                  activeProps={{ className: "bg-header-foreground/10 text-brand-orange font-semibold" }}
                   onClick={() => setMenuOpen(false)}
-                  className="rounded-lg px-3 py-2.5 text-sm font-medium text-foreground hover:bg-accent"
+                  className="rounded-lg px-3 py-2.5 text-sm font-medium text-header-foreground hover:bg-header-foreground/10"
                 >
                   {item.label}
                 </Link>

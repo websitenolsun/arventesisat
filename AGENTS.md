@@ -28,3 +28,5 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+- Keep shared header surface roles in global semantic tokens and use the Button component for its controls, so glass styling and interaction states remain consistent across pages.

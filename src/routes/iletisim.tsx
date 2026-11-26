@@ -1,6 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { Clock, FileCheck2, MapPin, MessageCircle, Phone } from "lucide-react";
 import { CONTACT } from "@/data/arven";
+import { Button } from "@/components/ui/button";
 
 export const Route = createFileRoute("/iletisim")({
   head: () => ({
@@ -26,82 +27,75 @@ export const Route = createFileRoute("/iletisim")({
 function IletisimPage() {
   return (
     <>
-      <section className="bg-primary py-14 text-primary-foreground sm:py-20">
+      <section className="border-b border-border bg-surface-subtle py-10 sm:py-14">
         <div className="mx-auto max-w-6xl px-4 sm:px-6">
-          <p className="text-xs font-semibold tracking-[0.18em] text-brand-orange uppercase">
-            7/24 ULAŞILABİLİR SERVİS
-          </p>
-          <h1 className="mt-2 text-3xl font-extrabold tracking-tight sm:text-5xl">İletişim</h1>
-          <p className="mt-4 max-w-2xl text-base text-primary-foreground/85">
-            Form doldurmakla vakit kaybetmeyin. Acil su kaçağı, tıkanıklık veya planlı tesisat
-            işleriniz için 7/24 doğrudan arayabilir veya WhatsApp üzerinden konum ve fotoğraf
-            göndererek hemen bilgi alabilirsiniz.
-          </p>
+          <span className="mb-5 block h-1 w-10 rounded-full bg-brand-orange" aria-hidden="true" />
+          <h1 className="text-4xl font-semibold leading-tight tracking-normal text-primary sm:text-5xl">İletişim</h1>
         </div>
       </section>
 
-      <section className="py-14 sm:py-20">
+      <section className="py-10 sm:py-14">
         <div className="mx-auto max-w-6xl px-4 sm:px-6">
-          <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
-            <div className="flex flex-col justify-between rounded-3xl border border-border bg-card p-8 shadow-xs">
+          <div className="grid grid-cols-1 gap-10 md:grid-cols-2 md:gap-12">
+            <div className="flex flex-col justify-between border-b border-border pb-10 md:border-r md:border-b-0 md:pr-12 md:pb-0">
               <div>
-                <span className="inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-brand-orange/15 text-brand-orange">
+                <span className="inline-flex h-12 w-12 items-center justify-center rounded-lg bg-brand-orange/15 text-brand-orange">
                   <Phone className="h-6 w-6" />
                 </span>
                 <p className="mt-5 text-xs font-semibold tracking-[0.16em] text-muted-foreground uppercase">
                   7/24 ACİL TELEFON HATTI
                 </p>
-                <h2 className="mt-2 text-2xl font-extrabold text-primary sm:text-3xl">
+                <h2 className="mt-2 text-2xl font-semibold tracking-normal text-primary sm:text-3xl">
                   {CONTACT.phoneDisplay}
                 </h2>
                 <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
-                  Acil su kaçağı, patlak boru veya tıkanıklık durumlarında doğrudan ustamızla görüşün;
-                  en yakın saha ekibimizi aynı gün adresinize yönlendirelim.
+                  Su kaçağı ve tıkanıklık için doğrudan ustamızla görüşün.
                 </p>
               </div>
               <div className="mt-8">
+                <Button asChild className="h-12 w-full rounded-full bg-brand-orange px-6 font-semibold text-brand-orange-foreground hover:bg-brand-orange/90 sm:w-auto">
                 <a
                   href={CONTACT.phoneHref}
-                  className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-brand-orange px-6 py-3.5 text-sm font-semibold text-brand-orange-foreground transition-opacity hover:opacity-90 sm:w-auto"
                 >
                   <Phone className="h-4 w-4" />
                   Hemen Ara
                 </a>
+                </Button>
               </div>
             </div>
 
-            <div className="flex flex-col justify-between rounded-3xl border border-border bg-card p-8 shadow-xs">
+            <div className="flex flex-col justify-between">
               <div>
-                <span className="inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-whatsapp/15 text-whatsapp">
+                <span className="inline-flex h-12 w-12 items-center justify-center rounded-lg bg-whatsapp/15 text-whatsapp">
                   <MessageCircle className="h-6 w-6" />
                 </span>
                 <p className="mt-5 text-xs font-semibold tracking-[0.16em] text-muted-foreground uppercase">
                   HIZLI WHATSAPP DESTEK
                 </p>
-                <h2 className="mt-2 text-2xl font-extrabold text-primary sm:text-3xl">
+                <h2 className="mt-2 text-2xl font-semibold tracking-normal text-primary sm:text-3xl">
                   WhatsApp'tan Yazın
                 </h2>
                 <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
-                  Arızanın fotoğrafını, kısa videosunu veya konumunuzu WhatsApp'tan paylaşın;
-                  yapılacak işlem ve ön fiyat bilgisini dakikalar içinde netleştirelim.
+                  Fotoğraf ve konum paylaşın; işlem ve ön fiyat bilgisini netleştirelim.
                 </p>
               </div>
               <div className="mt-8">
+                <Button asChild className="h-12 w-full rounded-full bg-whatsapp px-6 font-semibold text-whatsapp-foreground hover:bg-whatsapp/90 sm:w-auto">
                 <a
                   href={CONTACT.whatsappHref}
                   target="_blank"
                   rel="noreferrer"
-                  className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-whatsapp px-6 py-3.5 text-sm font-semibold text-whatsapp-foreground transition-opacity hover:opacity-90 sm:w-auto"
                 >
                   <MessageCircle className="h-4 w-4" />
                   WhatsApp'tan Yazın
                 </a>
+                </Button>
               </div>
             </div>
           </div>
 
-          <div className="mt-8 grid grid-cols-1 gap-4 md:grid-cols-3">
-            <div className="rounded-2xl border border-border bg-surface-subtle p-6">
+          <div className="mt-12 grid grid-cols-1 gap-8 border-t border-border pt-8 md:grid-cols-3">
+            <div>
               <MapPin className="h-5 w-5 text-brand-orange" />
               <h3 className="mt-3 text-sm font-bold text-primary">Servis Merkezi & Kapsam</h3>
               <p className="mt-1.5 text-sm leading-relaxed text-muted-foreground">
@@ -109,7 +103,7 @@ function IletisimPage() {
               </p>
             </div>
 
-            <div className="rounded-2xl border border-border bg-surface-subtle p-6">
+            <div>
               <Clock className="h-5 w-5 text-brand-orange" />
               <h3 className="mt-3 text-sm font-bold text-primary">Çalışma Saatleri</h3>
               <p className="mt-1.5 text-sm leading-relaxed text-muted-foreground">
@@ -118,7 +112,7 @@ function IletisimPage() {
               </p>
             </div>
 
-            <div className="rounded-2xl border border-border bg-surface-subtle p-6">
+            <div>
               <FileCheck2 className="h-5 w-5 text-brand-orange" />
               <h3 className="mt-3 text-sm font-bold text-primary">Şeffaf & Faturalı Hizmet</h3>
               <p className="mt-1.5 text-sm leading-relaxed text-muted-foreground">
