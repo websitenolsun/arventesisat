@@ -47,14 +47,11 @@ function Index() {
     <>
       {/* Hero Section */}
       <section className="relative overflow-hidden bg-primary">
-             {/* Hero Section */}
-      <section className="relative overflow-hidden bg-primary">
         <img
           src={ASSETS.hero}
           alt="Termal kamera ile kırmadan su kaçağı tespiti"
           className="absolute inset-0 h-full w-full object-cover object-[82%_center] opacity-100 sm:object-center"
         />
-        {/* Градиент только на левую половину (до 50%), правая сторона с камерой полностью чистая и прозрачная */}
         <div className="absolute inset-0 bg-gradient-to-r from-primary via-primary/95 via-50% to-transparent sm:from-primary/95 sm:via-primary/75 sm:to-primary/20" />
 
         <div className="relative mx-auto max-w-6xl px-4 py-14 sm:px-6 sm:py-24 lg:py-28">
@@ -92,12 +89,6 @@ function Index() {
           </div>
         </div>
       </section>
-
-          </div>
-        </div>
-      </section>
-
-      {/* Trust Bar */}
       <section className="border-b border-border bg-surface-subtle">
         <div className="mx-auto grid max-w-6xl grid-cols-2 divide-x divide-border px-2 py-5 sm:grid-cols-4 sm:px-6 sm:py-6">
           {TRUST_ITEMS.map(({ icon: Icon, label, sub }) => (
