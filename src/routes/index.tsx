@@ -50,21 +50,21 @@ function Index() {
         <img
           src={ASSETS.hero}
           alt="Termal kamera ile kırmadan su kaçağı tespiti"
-          className="absolute inset-0 h-full w-full object-cover object-[78%_center] opacity-80 sm:object-center sm:opacity-100"
+          className="absolute inset-0 h-full w-full object-cover object-[78%_center] opacity-100 sm:object-center"
         />
-        <div className="absolute inset-0 bg-gradient-to-r from-primary via-primary/85 to-primary/30 sm:from-primary/95 sm:via-primary/75 sm:to-primary/25" />
+        <div className="absolute inset-0 bg-gradient-to-r from-primary via-primary/80 via-48% to-transparent sm:from-primary/95 sm:via-primary/75 sm:to-primary/25" />
 
         <div className="relative mx-auto max-w-6xl px-4 py-14 sm:px-6 sm:py-24 lg:py-28">
           <div className="max-w-xl">
             <p className="text-xs font-semibold tracking-wider text-brand-orange uppercase sm:tracking-[0.18em]">
               KAĞITHANE ÇIKIŞLI · İSTANBUL 39 İLÇE 7/24 SERVİS
             </p>
-            <h1 className="mt-3 text-3xl font-bold leading-tight text-primary-foreground sm:mt-4 sm:text-6xl sm:leading-[1.18]">
+            <h1 className="mt-3 text-[2.2rem] font-bold leading-[1.12] text-primary-foreground sm:mt-4 sm:text-6xl sm:leading-[1.18]">
               <span className="block font-medium text-primary-foreground/95">Su Kaçağı mı Var?</span>
               <span className="mt-1 block font-semibold">Kırmadan</span>
               <span className="block text-brand-orange">Tespit Ediyoruz</span>
             </h1>
-            <p className="mt-4 max-w-md text-sm leading-relaxed text-primary-foreground/90 sm:mt-5 sm:text-lg">
+            <p className="mt-4 max-w-xs text-base leading-snug text-primary-foreground/95 sm:max-w-md sm:text-lg sm:leading-relaxed">
               Termal kamera ve akustik dinleme teknolojisiyle su kaçağının yerini hızlı ve pratik şekilde buluyoruz.
             </p>
 
