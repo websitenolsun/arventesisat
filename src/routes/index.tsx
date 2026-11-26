@@ -50,9 +50,9 @@ function Index() {
         <img
           src={ASSETS.hero}
           alt="Termal kamera ile kırmadan su kaçağı tespiti"
-          className="absolute inset-0 h-full w-full object-cover object-right sm:object-center"
+          className="absolute inset-0 h-full w-full object-cover object-right opacity-60 sm:opacity-100 sm:object-center"
         />
-        <div className="absolute inset-0 bg-gradient-to-r from-primary/95 via-primary/75 to-primary/25" />
+        <div className="absolute inset-0 bg-gradient-to-b from-primary/95 via-primary/85 to-primary/65 sm:bg-gradient-to-r sm:from-primary/95 sm:via-primary/75 sm:to-primary/25" />
 
         <div className="relative mx-auto max-w-6xl px-4 py-14 sm:px-6 sm:py-24 lg:py-28">
           <div className="max-w-xl">
