@@ -11,15 +11,7 @@ import {
   ShieldCheck,
   Star,
 } from "lucide-react";
-import {
-  ASSETS,
-  CONTACT,
-  FAQS,
-  PRIORITY_AREAS,
-  PROCESS_STEPS,
-  REVIEWS,
-  SERVICES,
-} from "@/data/arven";
+import { ASSETS, CONTACT, FAQS, PRIORITY_AREAS, PROCESS_STEPS, REVIEWS, SERVICES } from "@/data/arven";
 import { WorkGallery } from "@/components/WorkGallery";
 
 export const Route = createFileRoute("/")({
@@ -34,8 +26,7 @@ export const Route = createFileRoute("/")({
       { property: "og:title", content: "Arven Tesisat | Kırmadan Su Kaçağı Tespiti" },
       {
         property: "og:description",
-        content:
-          "İstanbul'un 39 ilçesinde 7/24 aynı gün servis, şeffaf yazılı fiyat ve faturalı tesisat çözümleri.",
+        content: "İstanbul'un 39 ilçesinde 7/24 aynı gün servis, şeffaf yazılı fiyat ve faturalı tesisat çözümleri.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -59,7 +50,7 @@ function Index() {
         <img
           src={ASSETS.hero}
           alt="Termal kamera ile kırmadan su kaçağı tespiti"
-          className="absolute inset-0 h-full w-full object-cover object-center"
+          className="absolute inset-0 h-full w-full object-cover object-right sm:object-center"
         />
         <div className="absolute inset-0 bg-gradient-to-r from-primary/95 via-primary/75 to-primary/25" />
 
@@ -74,8 +65,8 @@ function Index() {
               <span className="block text-brand-orange">Tespit Ediyoruz</span>
             </h1>
             <p className="mt-5 max-w-md text-base leading-relaxed text-primary-foreground/90 sm:text-lg">
-              Termal kamera ve akustik dinleme teknolojisiyle su kaçağı, gider tıkanıklığı, petek
-              temizliği ve kombi tesisatında aynı gün kalıcı çözüm sunuyoruz.
+              Termal kamera ve akustik dinleme teknolojisiyle su kaçağı, gider tıkanıklığı, petek temizliği ve kombi
+              tesisatında aynı gün kalıcı çözüm sunuyoruz.
             </p>
 
             <div className="mt-8 flex flex-wrap items-center gap-3">
@@ -156,12 +147,8 @@ function Index() {
                 </div>
                 <div className="flex flex-1 items-center justify-between gap-2 px-4 py-3">
                   <div>
-                    <h3 className="text-base font-bold leading-snug text-primary">
-                      {service.shortTitle}
-                    </h3>
-                    <p className="mt-1 line-clamp-2 text-xs text-muted-foreground">
-                      {service.summary}
-                    </p>
+                    <h3 className="text-base font-bold leading-snug text-primary">{service.shortTitle}</h3>
+                    <p className="mt-1 line-clamp-2 text-xs text-muted-foreground">{service.summary}</p>
                   </div>
                   <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-primary/25 text-primary transition-colors group-hover:border-brand-orange group-hover:bg-brand-orange group-hover:text-brand-orange-foreground">
                     <ArrowRight className="h-4 w-4" />
@@ -196,9 +183,7 @@ function Index() {
       <section className="py-14 sm:py-20">
         <div className="mx-auto max-w-6xl px-4 sm:px-6">
           <div className="text-center">
-            <p className="text-xs font-semibold tracking-[0.18em] text-muted-foreground uppercase">
-              MÜŞTERİ YORUMLARI
-            </p>
+            <p className="text-xs font-semibold tracking-[0.18em] text-muted-foreground uppercase">MÜŞTERİ YORUMLARI</p>
             <h2 className="mt-2 text-2xl font-bold tracking-tight text-primary sm:text-4xl">
               Geride bıraktığımız tek şey güven oluyor
             </h2>
@@ -216,9 +201,7 @@ function Index() {
                       <Star key={i} className="h-4 w-4 fill-current" />
                     ))}
                   </div>
-                  <p className="mt-3 text-sm leading-relaxed text-foreground/90">
-                    “{review.quote}”
-                  </p>
+                  <p className="mt-3 text-sm leading-relaxed text-foreground/90">“{review.quote}”</p>
                 </div>
                 <div className="mt-5 flex items-center gap-3 border-t border-border pt-4">
                   <span className="flex h-10 w-10 items-center justify-center rounded-full bg-primary text-xs font-bold text-primary-foreground">
@@ -271,9 +254,7 @@ function Index() {
                   </span>
                 </div>
                 <h3 className="mt-3 text-lg font-bold text-primary">{area.name} Tesisatçı</h3>
-                <p className="mt-1.5 text-xs leading-relaxed text-muted-foreground">
-                  {area.description}
-                </p>
+                <p className="mt-1.5 text-xs leading-relaxed text-muted-foreground">{area.description}</p>
               </Link>
             ))}
           </div>
@@ -302,10 +283,7 @@ function Index() {
 
           <div className="mt-8 grid grid-cols-1 gap-4 md:grid-cols-2">
             {FAQS.map((item) => (
-              <div
-                key={item.q}
-                className="rounded-2xl border border-border bg-surface-subtle p-6"
-              >
+              <div key={item.q} className="rounded-2xl border border-border bg-surface-subtle p-6">
                 <h3 className="text-base font-bold text-primary">{item.q}</h3>
                 <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{item.a}</p>
               </div>
@@ -323,13 +301,10 @@ function Index() {
                 <Home className="h-8 w-8 text-primary-foreground" />
               </div>
               <div className="max-w-xl">
-                <h2 className="text-2xl font-bold tracking-tight sm:text-3xl">
-                  Güvenilir Hizmet, Kaliteli Çözüm
-                </h2>
+                <h2 className="text-2xl font-bold tracking-tight sm:text-3xl">Güvenilir Hizmet, Kaliteli Çözüm</h2>
                 <p className="mt-2.5 text-sm leading-relaxed text-primary-foreground/85 sm:text-base">
-                  Arven Tesisat olarak İstanbul'un 39 ilçesinde ev ve iş yerleriniz için kırmadan
-                  tespit, kaskad kazan dairesi, yerden ısıtma ve her türlü mekanik tesisat
-                  çözümünü garantili olarak sunuyoruz.
+                  Arven Tesisat olarak İstanbul'un 39 ilçesinde ev ve iş yerleriniz için kırmadan tespit, kaskad kazan
+                  dairesi, yerden ısıtma ve her türlü mekanik tesisat çözümünü garantili olarak sunuyoruz.
                 </p>
               </div>
             </div>
