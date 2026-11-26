@@ -46,47 +46,46 @@ function Index() {
   return (
     <>
       {/* Hero Section */}
-      {/* Hero Section */}
       <section className="relative overflow-hidden bg-primary">
         <img
           src={ASSETS.hero}
           alt="Termal kamera ile kırmadan su kaçağı tespiti"
-          className="absolute inset-0 h-full w-full object-cover object-[82%_center] sm:object-center"
+          className="absolute inset-0 h-full w-full object-cover object-[78%_center] opacity-80 sm:object-center sm:opacity-100"
         />
-        <div className="absolute inset-0 bg-gradient-to-r from-primary via-primary/85 via-55% to-transparent sm:from-primary/95 sm:via-primary/75 sm:to-primary/25" />
+        <div className="absolute inset-0 bg-gradient-to-r from-primary via-primary/85 to-primary/30 sm:from-primary/95 sm:via-primary/75 sm:to-primary/25" />
 
-        <div className="relative mx-auto max-w-6xl px-4 py-12 sm:px-6 sm:py-24 lg:py-28">
-          <div className="max-w-[62%] sm:max-w-xl">
-            <p className="text-[10px] font-semibold tracking-wider text-brand-orange uppercase sm:text-xs sm:tracking-[0.18em]">
+        <div className="relative mx-auto max-w-6xl px-4 py-14 sm:px-6 sm:py-24 lg:py-28">
+          <div className="max-w-xl">
+            <p className="text-xs font-semibold tracking-wider text-brand-orange uppercase sm:tracking-[0.18em]">
               KAĞITHANE ÇIKIŞLI · İSTANBUL 39 İLÇE 7/24 SERVİS
             </p>
-            <h1 className="mt-2 text-2xl font-bold leading-tight text-primary-foreground sm:mt-3 sm:text-6xl sm:leading-[1.18]">
+            <h1 className="mt-3 text-3xl font-bold leading-tight text-primary-foreground sm:mt-4 sm:text-6xl sm:leading-[1.18]">
               <span className="block font-medium text-primary-foreground/95">Su Kaçağı mı Var?</span>
-              <span className="mt-0.5 block font-semibold">Kırmadan</span>
+              <span className="mt-1 block font-semibold">Kırmadan</span>
               <span className="block text-brand-orange">Tespit Ediyoruz</span>
             </h1>
-            <p className="mt-3 text-xs leading-relaxed text-primary-foreground/90 sm:mt-5 sm:max-w-md sm:text-lg">
+            <p className="mt-4 max-w-md text-sm leading-relaxed text-primary-foreground/90 sm:mt-5 sm:text-lg">
               Termal kamera ve akustik dinleme teknolojisiyle su kaçağının yerini hızlı ve pratik şekilde buluyoruz.
             </p>
-          </div>
 
-          <div className="mt-6 flex flex-wrap items-center gap-2 sm:mt-8 sm:gap-3">
-            <a
-              href={CONTACT.phoneHref}
-              className="inline-flex items-center justify-center gap-1.5 rounded-full bg-brand-orange px-4 py-2.5 text-xs font-semibold text-brand-orange-foreground shadow-md transition-opacity hover:opacity-90 sm:gap-2 sm:px-7 sm:py-3.5 sm:text-base"
-            >
-              <Phone className="h-3.5 w-3.5 sm:h-5 sm:w-5" />
-              Hemen Ara
-            </a>
-            <a
-              href={CONTACT.whatsappHref}
-              target="_blank"
-              rel="noreferrer"
-              className="inline-flex items-center justify-center gap-1.5 rounded-full bg-whatsapp px-4 py-2.5 text-xs font-semibold text-whatsapp-foreground shadow-md transition-opacity hover:opacity-90 sm:gap-2 sm:px-7 sm:py-3.5 sm:text-base"
-            >
-              <MessageCircle className="h-3.5 w-3.5 sm:h-5 sm:w-5" />
-              WhatsApp'tan Yaz
-            </a>
+            <div className="mt-7 flex flex-wrap items-center gap-3 sm:mt-8">
+              <a
+                href={CONTACT.phoneHref}
+                className="inline-flex items-center justify-center gap-2 rounded-full bg-brand-orange px-5 py-3 text-sm font-semibold text-brand-orange-foreground shadow-md transition-opacity hover:opacity-90 sm:px-7 sm:py-3.5 sm:text-base"
+              >
+                <Phone className="h-4 w-4 sm:h-5 sm:w-5" />
+                Hemen Ara
+              </a>
+              <a
+                href={CONTACT.whatsappHref}
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex items-center justify-center gap-2 rounded-full bg-whatsapp px-5 py-3 text-sm font-semibold text-whatsapp-foreground shadow-md transition-opacity hover:opacity-90 sm:px-7 sm:py-3.5 sm:text-base"
+              >
+                <MessageCircle className="h-4 w-4 sm:h-5 sm:w-5" />
+                WhatsApp'tan Yaz
+              </a>
+            </div>
           </div>
         </div>
       </section>
