@@ -90,7 +90,7 @@ function Index() {
                 href={CONTACT.whatsappHref}
                 target="_blank"
                 rel="noreferrer"
-                className="inline-flex items-center justify-center gap-2 rounded-full border border-primary-foreground/70 bg-primary/55 px-6 py-3.5 text-sm font-semibold text-primary-foreground backdrop-blur-xs transition-colors hover:bg-primary/80 sm:px-7 sm:text-base"
+                className="inline-flex items-center justify-center gap-2 rounded-full bg-whatsapp px-6 py-3.5 text-sm font-semibold text-whatsapp-foreground shadow-md transition-opacity hover:opacity-90 sm:px-7 sm:text-base"
               >
                 <MessageCircle className="h-4 w-4 sm:h-5 sm:w-5" />
                 WhatsApp'tan Yaz

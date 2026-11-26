@@ -189,7 +189,7 @@ export function SiteLayout({ children }: { children: ReactNode }) {
       <div className="fixed inset-x-0 bottom-0 z-40 grid grid-cols-2 shadow-[0_-4px_20px_rgba(0,0,0,0.12)] md:hidden">
         <a
           href={CONTACT.phoneHref}
-          className="flex items-center justify-center gap-2.5 bg-primary py-4 text-base font-bold text-primary-foreground"
+          className="flex items-center justify-center gap-2.5 bg-brand-orange py-4 text-base font-bold text-brand-orange-foreground"
         >
           <Phone className="h-5 w-5" />
           Hemen Ara
