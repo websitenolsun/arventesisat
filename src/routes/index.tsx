@@ -47,45 +47,52 @@ function Index() {
     <>
       {/* Hero Section */}
       <section className="relative overflow-hidden bg-primary">
+             {/* Hero Section */}
+      <section className="relative overflow-hidden bg-primary">
         <img
           src={ASSETS.hero}
           alt="Termal kamera ile kırmadan su kaçağı tespiti"
-          className="absolute inset-0 h-full w-full object-cover object-[78%_center] opacity-80 sm:object-center sm:opacity-100"
+          className="absolute inset-0 h-full w-full object-cover object-[82%_center] opacity-100 sm:object-center"
         />
-        <div className="absolute inset-0 bg-gradient-to-r from-primary via-primary/85 to-primary/30 sm:from-primary/95 sm:via-primary/75 sm:to-primary/25" />
+        {/* Градиент только на левую половину (до 50%), правая сторона с камерой полностью чистая и прозрачная */}
+        <div className="absolute inset-0 bg-gradient-to-r from-primary via-primary/95 via-50% to-transparent sm:from-primary/95 sm:via-primary/75 sm:to-primary/20" />
 
         <div className="relative mx-auto max-w-6xl px-4 py-14 sm:px-6 sm:py-24 lg:py-28">
           <div className="max-w-xl">
-            <p className="text-xs font-semibold tracking-wider text-brand-orange uppercase sm:tracking-[0.18em]">
+            <p className="text-xs font-bold tracking-wider text-brand-orange uppercase sm:tracking-[0.18em]">
               KAĞITHANE ÇIKIŞLI · İSTANBUL 39 İLÇE 7/24 SERVİS
             </p>
-            <h1 className="mt-3 text-3xl font-bold leading-tight text-primary-foreground sm:mt-4 sm:text-6xl sm:leading-[1.18]">
+            <h1 className="mt-3 text-4xl font-extrabold leading-[1.15] text-primary-foreground sm:mt-4 sm:text-6xl sm:leading-[1.18]">
               <span className="block font-medium text-primary-foreground/95">Su Kaçağı mı Var?</span>
-              <span className="mt-1 block font-semibold">Kırmadan</span>
+              <span className="mt-1 block font-bold">Kırmadan</span>
               <span className="block text-brand-orange">Tespit Ediyoruz</span>
             </h1>
-            <p className="mt-4 max-w-md text-sm leading-relaxed text-primary-foreground/90 sm:mt-5 sm:text-lg">
+            <p className="mt-4 max-w-md text-base leading-relaxed text-primary-foreground/90 sm:mt-5 sm:text-lg">
               Termal kamera ve akustik dinleme teknolojisiyle su kaçağının yerini hızlı ve pratik şekilde buluyoruz.
             </p>
 
             <div className="mt-7 flex flex-wrap items-center gap-3 sm:mt-8">
               <a
                 href={CONTACT.phoneHref}
-                className="inline-flex items-center justify-center gap-2 rounded-full bg-brand-orange px-5 py-3 text-sm font-semibold text-brand-orange-foreground shadow-md transition-opacity hover:opacity-90 sm:px-7 sm:py-3.5 sm:text-base"
+                className="inline-flex items-center justify-center gap-2 rounded-full bg-brand-orange px-6 py-3.5 text-base font-semibold text-brand-orange-foreground shadow-md transition-opacity hover:opacity-90 sm:px-7"
               >
-                <Phone className="h-4 w-4 sm:h-5 sm:w-5" />
+                <Phone className="h-5 w-5" />
                 Hemen Ara
               </a>
               <a
                 href={CONTACT.whatsappHref}
                 target="_blank"
                 rel="noreferrer"
-                className="inline-flex items-center justify-center gap-2 rounded-full bg-whatsapp px-5 py-3 text-sm font-semibold text-whatsapp-foreground shadow-md transition-opacity hover:opacity-90 sm:px-7 sm:py-3.5 sm:text-base"
+                className="inline-flex items-center justify-center gap-2 rounded-full bg-whatsapp px-6 py-3.5 text-base font-semibold text-whatsapp-foreground shadow-md transition-opacity hover:opacity-90 sm:px-7"
               >
-                <MessageCircle className="h-4 w-4 sm:h-5 sm:w-5" />
+                <MessageCircle className="h-5 w-5" />
                 WhatsApp'tan Yaz
               </a>
             </div>
+          </div>
+        </div>
+      </section>
+
           </div>
         </div>
       </section>
