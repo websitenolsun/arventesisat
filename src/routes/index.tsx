@@ -50,7 +50,7 @@ function Index() {
         <img
           src={ASSETS.hero}
           alt="Termal kamera ile kırmadan su kaçağı tespiti"
-          className="absolute inset-0 h-full w-full object-cover object-[82%_center] opacity-100 sm:object-center"
+          className="absolute -right-20 top-0 h-full w-auto max-w-none object-contain object-right opacity-95 sm:inset-0 sm:h-full sm:w-full sm:max-w-full sm:object-cover sm:object-center sm:opacity-100"
         />
         <div className="absolute inset-0 bg-gradient-to-r from-primary via-primary/95 via-50% to-transparent sm:from-primary/95 sm:via-primary/75 sm:to-primary/20" />
 
@@ -59,7 +59,7 @@ function Index() {
             <p className="text-xs font-bold tracking-wider text-brand-orange uppercase sm:tracking-[0.18em]">
               KAĞITHANE ÇIKIŞLI · İSTANBUL 39 İLÇE 7/24 SERVİS
             </p>
-            <h1 className="mt-3 text-4xl font-extrabold leading-[1.15] text-primary-foreground sm:mt-4 sm:text-6xl sm:leading-[1.18]">
+            <h1 className="mt-3 text-3xl font-extrabold leading-[1.15] text-primary-foreground sm:mt-4 sm:text-6xl sm:leading-[1.18]">
               <span className="block font-medium text-primary-foreground/95">Su Kaçağı mı Var?</span>
               <span className="mt-1 block font-bold">Kırmadan</span>
               <span className="block text-brand-orange">Tespit Ediyoruz</span>
@@ -89,6 +89,7 @@ function Index() {
           </div>
         </div>
       </section>
+
       <section className="border-b border-border bg-surface-subtle">
         <div className="mx-auto grid max-w-6xl grid-cols-2 divide-x divide-border px-2 py-5 sm:grid-cols-4 sm:px-6 sm:py-6">
           {TRUST_ITEMS.map(({ icon: Icon, label, sub }) => (
