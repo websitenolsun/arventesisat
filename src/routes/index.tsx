@@ -8,7 +8,6 @@ import {
   MapPin,
   MessageCircle,
   Phone,
-  ShieldCheck,
   Star,
 } from "lucide-react";
 import { ASSETS, CONTACT, FAQS, PRIORITY_AREAS, PROCESS_STEPS, REVIEWS, SERVICES } from "@/data/arven";
@@ -37,7 +36,6 @@ export const Route = createFileRoute("/")({
 
 const TRUST_ITEMS = [
   { icon: Clock, label: "Aynı Gün", sub: "Servis" },
-  { icon: ShieldCheck, label: "7/24", sub: "Ulaşılabilirlik" },
   { icon: Award, label: "Şeffaf", sub: "Yazılı Fiyat" },
   { icon: FileCheck2, label: "15 Yıl", sub: "Faturalı Deneyim" },
 ];
@@ -92,16 +90,16 @@ function Index() {
 
       {/* Trust Bar */}
       <section className="border-b border-border bg-surface-subtle">
-        <div className="mx-auto grid max-w-6xl grid-cols-2 divide-x divide-border px-2 py-5 sm:grid-cols-4 sm:px-6 sm:py-6">
+        <div className="mx-auto grid max-w-6xl grid-cols-3 divide-x divide-border px-1 py-3 sm:px-6 sm:py-4">
           {TRUST_ITEMS.map(({ icon: Icon, label, sub }) => (
             <div
               key={label}
-              className="flex flex-col items-center justify-center gap-1.5 px-2 py-1 text-center sm:flex-row sm:gap-3 sm:text-left"
+              className="flex flex-col items-center justify-center gap-1 px-1 py-0.5 text-center sm:flex-row sm:gap-3 sm:px-2 sm:text-left"
             >
-              <Icon className="h-6 w-6 shrink-0 text-primary sm:h-7 sm:w-7" strokeWidth={1.8} />
+              <Icon className="h-5 w-5 shrink-0 text-primary sm:h-7 sm:w-7" strokeWidth={1.8} />
               <div className="leading-tight">
-                <p className="text-xs font-bold text-primary sm:text-sm">{label}</p>
-                <p className="text-xs font-medium text-foreground/80 sm:text-sm">{sub}</p>
+                <p className="text-[0.7rem] font-bold text-primary sm:text-sm">{label}</p>
+                <p className="text-[0.7rem] font-medium text-foreground/80 sm:text-sm">{sub}</p>
               </div>
             </div>
           ))}
