@@ -55,7 +55,7 @@ function Index() {
         <div className="relative mx-auto max-w-6xl px-4 py-14 sm:px-6 sm:py-24 lg:py-28">
           <div className="max-w-xl">
             <p className="text-xs font-semibold tracking-wider text-brand-orange uppercase sm:tracking-[0.18em]">
-              KAĞITHANE ÇIKIŞLI · İSTANBUL 39 İLÇE 7/24 SERVİS
+              İSTANBUL 39 İLÇE 7/24 SERVİS
             </p>
             <h1 className="mt-3 text-[2.2rem] font-bold leading-[1.12] text-primary-foreground sm:mt-4 sm:text-6xl sm:leading-[1.18]">
               <span className="block font-medium text-primary-foreground/95">Su Kaçağı mı Var?</span>
