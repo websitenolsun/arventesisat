@@ -33,7 +33,7 @@ export const CONTACT = {
     "https://wa.me/905424386105?text=Merhaba%2C%20tesisat%20hizmeti%20hakk%C4%B1nda%20bilgi%20almak%20istiyorum.",
   whatsappBase: "https://wa.me/905424386105",
   region: "İstanbul Geneli (39 İlçe)",
-  hub: "Kağıthane, İstanbul",
+  hub: "İstanbul",
   hours: "Hafta içi & Hafta sonu 7/24",
 };
 
@@ -392,9 +392,9 @@ export const REVIEWS: ReviewItem[] = [
 export const PRIORITY_AREAS = [
   {
     name: "Kağıthane",
-    badge: "Merkez Çıkış",
+    badge: "Aynı Gün Servis",
     description:
-      "Çağlayan, Gültepe, Seyrantepe ve Merkez hattında su kaçağı, gider açma ve petek temizliği için en hızlı aynı gün servis.",
+      "Çağlayan, Gültepe, Seyrantepe ve çevre mahallelerde su kaçağı tespiti, gider açma ve petek temizliği için aynı gün servis.",
   },
   {
     name: "Maslak",
@@ -443,6 +443,6 @@ export const FAQS = [
   },
   {
     q: "İstanbul'un hangi bölgelerine ne kadar sürede geliyorsunuz?",
-    a: "Kağıthane çıkışlı ekiplerimizle Kağıthane, Maslak, Levent, Beşiktaş, Şişli ve Sarıyer hattına çok hızlı ulaşıyoruz; İstanbul'un 39 ilçesinin tamamına aynı gün servis planlıyoruz.",
+    a: "Mobil saha ekiplerimizle Kağıthane, Maslak, Levent, Beşiktaş, Şişli ve Sarıyer hattına çok hızlı ulaşıyoruz; İstanbul'un 39 ilçesinin tamamına aynı gün servis planlıyoruz.",
   },
 ];

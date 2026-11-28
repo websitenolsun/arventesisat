@@ -20,7 +20,7 @@ export const Route = createFileRoute("/")({
       {
         name: "description",
         content:
-          "Kağıthane çıkışlı ekibimizle İstanbul'un 39 ilçesinde termal kamera ile kırmadan su kaçağı tespiti, tıkalı gider açma, petek temizliği, kombi ve yerden ısıtma tesisatı.",
+          "Uzman ekibimizle İstanbul'un 39 ilçesinde termal kamera ile kırmadan su kaçağı tespiti, tıkalı gider açma, petek temizliği, kombi ve yerden ısıtma tesisatı.",
       },
       { property: "og:title", content: "Arven Tesisat | Kırmadan Su Kaçağı Tespiti" },
       {

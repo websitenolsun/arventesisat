@@ -50,7 +50,7 @@ function HizmetBolgeleriPage() {
             İstanbul'un 39 İlçesinde Saha Ekibi
           </h1>
           <p className="mt-4 max-w-2xl text-base text-primary-foreground/85">
-            Kağıthane çıkışlı ekiplerimizle Avrupa ve Anadolu Yakası'nın tamamında aynı gün tesisat
+            Mobil saha ekiplerimizle Avrupa ve Anadolu Yakası'nın tamamında aynı gün tesisat
             servisi planlıyoruz.
           </p>
         </div>

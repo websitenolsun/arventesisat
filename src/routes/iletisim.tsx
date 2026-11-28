@@ -97,9 +97,9 @@ function IletisimPage() {
           <div className="mt-12 grid grid-cols-1 gap-8 border-t border-border pt-8 md:grid-cols-3">
             <div>
               <MapPin className="h-5 w-5 text-brand-orange" />
-              <h3 className="mt-3 text-sm font-bold text-primary">Servis Merkezi & Kapsam</h3>
+              <h3 className="mt-3 text-sm font-bold text-primary">Hizmet Kapsamı</h3>
               <p className="mt-1.5 text-sm leading-relaxed text-muted-foreground">
-                {CONTACT.hub} çıkışlı — Avrupa ve Anadolu Yakası 39 ilçenin tamamında yerinde servis.
+                İstanbul geneli — Avrupa ve Anadolu Yakası 39 ilçenin tamamında yerinde servis.
               </p>
             </div>
 
