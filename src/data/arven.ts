@@ -1,20 +1,20 @@
-import arvenLogo from "@/assets/arven-logo.png.asset.json";
-import headerLogo from "@/assets/arven-header-logo.png.asset.json";
-import heroThermal from "@/assets/hero-thermal-camera.png.asset.json";
-import serviceLeak from "@/assets/service-leak-detection.webp.asset.json";
-import serviceDrain from "@/assets/service-drain-cleaning.webp.asset.json";
-import serviceBathroom from "@/assets/service-bathroom-toilet.webp.asset.json";
-import serviceBoiler from "@/assets/service-boiler.webp.asset.json";
-import servicePipe from "@/assets/service-pipe-repair.webp.asset.json";
-import serviceThermalAcoustic from "@/assets/service-thermal-acoustic.png.asset.json";
-import workCascadeBoilers from "@/assets/work-cascade-boilers.webp.asset.json";
-import workLectusCascade from "@/assets/work-lectus-cascade.webp.asset.json";
-import workPprcManifold from "@/assets/work-pprc-manifold.webp.asset.json";
-import workPprcWall from "@/assets/work-pprc-wall.webp.asset.json";
-import workUnderfloorManifold from "@/assets/work-underfloor-manifold.webp.asset.json";
-import workUnderfloorCorridor from "@/assets/work-underfloor-corridor.webp.asset.json";
-import workUnderfloorRoom from "@/assets/work-underfloor-room.webp.asset.json";
-import workUnderfloorRed from "@/assets/work-underfloor-red.webp.asset.json";
+import arvenLogo from "@/assets/arven-logo.webp";
+import headerLogo from "@/assets/arven-header-logo.png";
+import heroThermal from "@/assets/hero-thermal-camera.png";
+import serviceLeak from "@/assets/service-leak-detection.webp";
+import serviceDrain from "@/assets/service-drain-cleaning.webp";
+import serviceBathroom from "@/assets/service-bathroom-toilet.webp";
+import serviceBoiler from "@/assets/service-boiler.webp";
+import servicePipe from "@/assets/service-pipe-repair.webp";
+import serviceThermalAcoustic from "@/assets/service-thermal-acoustic.png";
+import workCascadeBoilers from "@/assets/work-cascade-boilers.webp";
+import workLectusCascade from "@/assets/work-lectus-cascade.webp";
+import workPprcManifold from "@/assets/work-pprc-manifold.webp";
+import workPprcWall from "@/assets/work-pprc-wall.webp";
+import workUnderfloorManifold from "@/assets/work-underfloor-manifold.webp";
+import workUnderfloorCorridor from "@/assets/work-underfloor-corridor.webp";
+import workUnderfloorRoom from "@/assets/work-underfloor-room.webp";
+import workUnderfloorRed from "@/assets/work-underfloor-red.webp";
 import workThermalLeakCheck from "@/assets/work-thermal-leak-check.jpg";
 import workConcealedCistern from "@/assets/work-concealed-cistern.jpg";
 import workRadiatorFlush from "@/assets/work-radiator-flush.jpg";
@@ -38,9 +38,9 @@ export const CONTACT = {
 };
 
 export const ASSETS = {
-  logo: arvenLogo.url,
-  headerLogo: headerLogo.url,
-  hero: heroThermal.url,
+  logo: arvenLogo,
+  headerLogo: headerLogo,
+  hero: heroThermal,
 };
 
 export interface ServiceItem {
@@ -61,7 +61,7 @@ export const SERVICES: ServiceItem[] = [
     slug: "su-kacagi-tespiti",
     title: "Su Kaçağı Tespiti ve Tamiri",
     shortTitle: "Su Kaçağı Tespiti",
-    image: serviceLeak.url,
+    image: serviceLeak,
     summary:
       "Termal kamera ve akustik dinleme cihazlarıyla fayans veya duvar kırmadan noktasal kaçak tespiti yapıyoruz.",
     details:
@@ -74,7 +74,7 @@ export const SERVICES: ServiceItem[] = [
     slug: "tikali-gider-acma",
     title: "Tıkalı Gider ve Kanal Açma",
     shortTitle: "Tıkalı Gider Açma",
-    image: serviceDrain.url,
+    image: serviceDrain,
     summary:
       "Mutfak, banyo, lavabo ve ana kanalizasyon tıkanıklıklarını robot cihazlarla kırmadan ve temiz şekilde açıyoruz.",
     details:
@@ -100,7 +100,7 @@ export const SERVICES: ServiceItem[] = [
     slug: "kombi-kalorifer-tesisati",
     title: "Kombi & Kalorifer Tesisatı",
     shortTitle: "Kombi & Kalorifer",
-    image: serviceBoiler.url,
+    image: serviceBoiler,
     summary:
       "Kombi montajı, radyatör hattı çekimi, termostatik vana ve kalorifer tesisatı yenileme işlemlerini garantili yapıyoruz.",
     details:
@@ -139,7 +139,7 @@ export const SERVICES: ServiceItem[] = [
     slug: "klozet-rezervuar-tamiri",
     title: "Klozet & Gömme Rezervuar Tamiri",
     shortTitle: "Klozet & Rezervuar",
-    image: serviceBathroom.url,
+    image: serviceBathroom,
     summary:
       "Gömme rezervuar iç takım arızası, su kaçıran sifon ve klozet montajlarında orijinal yedek parçayla çözüm sunuyoruz.",
     details:
@@ -152,7 +152,7 @@ export const SERVICES: ServiceItem[] = [
     slug: "termal-kamera-akustik-analiz",
     title: "Termal Kamera & Akustik Dinleme Analizi",
     shortTitle: "Termal & Akustik Analiz",
-    image: serviceThermalAcoustic.url,
+    image: serviceThermalAcoustic,
     summary:
       "FLIR termal kamera, akustik dinleme ve nem ölçer ile duvar, zemin ve ısıtma hatlarını kırmadan detaylı analiz ediyoruz.",
     details:
@@ -178,7 +178,7 @@ export const SERVICES: ServiceItem[] = [
     slug: "acil-tesisat-tamiri",
     title: "Acil Boru & Su Hattı Tamiri",
     shortTitle: "Acil Boru Tamiri",
-    image: servicePipe.url,
+    image: servicePipe,
     summary:
       "Patlak boru, vana değişimi, su basıncı sorunları ve acil arızalarda hızlı müdahale ekibimizle yanınızdayız.",
     details:
@@ -253,49 +253,49 @@ export const WORK_PROJECTS: WorkProject[] = [
     id: "kaskad-kazan-dairesi",
     title: "Kaskad Kazan Dairesi Kurulumu",
     category: "Isıtma & Kaskad",
-    image: workCascadeBoilers.url,
+    image: workCascadeBoilers,
   },
   {
     id: "lectus-kaskad-hatti",
     title: "Çoklu Kaskad Kombi ve Pompa Hattı",
     category: "Isıtma & Kaskad",
-    image: workLectusCascade.url,
+    image: workLectusCascade,
   },
   {
     id: "yerden-isitma-kollektor",
     title: "Yerden Isıtma Kollektör Montajı",
     category: "Yerden Isıtma",
-    image: workUnderfloorManifold.url,
+    image: workUnderfloorManifold,
   },
   {
     id: "kirmizi-pex-yerden-isitma",
     title: "PEX Yerden Isıtma Uygulaması",
     category: "Yerden Isıtma",
-    image: workUnderfloorRed.url,
+    image: workUnderfloorRed,
   },
   {
     id: "pprc-ana-dagitim",
     title: "PPRC Ana Kolon & Dağıtım Hattı",
     category: "Mekanik Tesisat",
-    image: workPprcManifold.url,
+    image: workPprcManifold,
   },
   {
     id: "pprc-duvar-tesisati",
     title: "Çoklu Hat PPRC Duvar Tesisatı",
     category: "Mekanik Tesisat",
-    image: workPprcWall.url,
+    image: workPprcWall,
   },
   {
     id: "yerden-isitma-oda",
     title: "Oda Bazlı Yerden Isıtma Döşeme",
     category: "Yerden Isıtma",
-    image: workUnderfloorRoom.url,
+    image: workUnderfloorRoom,
   },
   {
     id: "yerden-isitma-koridor",
     title: "Koridor Dağıtım & Hat Düzenleme",
     category: "Yerden Isıtma",
-    image: workUnderfloorCorridor.url,
+    image: workUnderfloorCorridor,
   },
   {
     id: "termal-kacak-tespiti",
