@@ -18,9 +18,9 @@
  */
 export const GOOGLE_ADS = {
   tagId: "GTM-W7ZFT72P",
-  id: "",
-  phoneLabel: "",
-  whatsappLabel: "",
+  id: "AW-18618723464",
+  phoneLabel: "mGmECMjhgs4dEIjZjK5F",
+  whatsappLabel: "oD5DCJHsgs4dEIjZjK5F",
 } as const;
 
 export type ContactClickKind = "phone" | "whatsapp";
@@ -54,24 +54,35 @@ export function classifyContactHref(href: string | null | undefined): ContactCli
 }
 
 /**
- * Kök rotanın head() fonksiyonuna eklenecek Google etiketi.
- * GTM-… kimliği için Google'ın verdiği kod parçasının aynısı (gtm.js + gtag('js')) üretilir.
- * Etiket kimliği yoksa boş liste döner ve sayfaya hiçbir Google kodu eklenmez.
+ * Kök rotanın head() fonksiyonuna eklenecek Google etiketleri.
+ * - tagId bir GTM-… kapsayıcısıysa Google'ın verdiği kod parçasının aynısı (gtm.js) eklenir.
+ * - Google Ads dönüşüm kimliği (AW-…) doluysa gtag.js bu kimlikle yüklenir ve
+ *   gtag('config', 'AW-…') çağrılır; dönüşüm olayları bu hedefe gider.
+ * İkisi de boşsa boş liste döner ve sayfaya hiçbir Google kodu eklenmez.
  */
 export function adsHeadScripts(config: AdsConfig = GOOGLE_ADS) {
-  if (!isGoogleTagEnabled(config)) return [];
-  const tagId = config.tagId.trim();
-  const isContainer = tagId.startsWith("GTM-");
-  const src = isContainer
-    ? `https://www.googletagmanager.com/gtm.js?id=${tagId}`
-    : `https://www.googletagmanager.com/gtag/js?id=${tagId}`;
+  const tagId = isGoogleTagEnabled(config) ? config.tagId.trim() : "";
+  const adsId = isAdsTrackingEnabled(config) ? config.id.trim() : "";
+  if (!tagId && !adsId) return [];
+
+  const scripts: Array<{ src: string; async: true } | { children: string }> = [];
+  if (tagId.startsWith("GTM-")) {
+    scripts.push({ src: `https://www.googletagmanager.com/gtm.js?id=${tagId}`, async: true });
+  }
+  const gtagIds = [tagId && !tagId.startsWith("GTM-") ? tagId : "", adsId].filter(
+    (id, index, all) => id && all.indexOf(id) === index,
+  );
+  if (gtagIds[0]) {
+    scripts.push({ src: `https://www.googletagmanager.com/gtag/js?id=${gtagIds[0]}`, async: true });
+  }
   const init = [
     "window.dataLayer = window.dataLayer || [];",
     "function gtag(){dataLayer.push(arguments);}",
     "gtag('js', new Date());",
+    ...gtagIds.map((id) => `gtag('config', '${id}');`),
   ];
-  if (!isContainer) init.push(`gtag('config', '${tagId}');`);
-  return [{ src, async: true }, { children: init.join("\n") }];
+  scripts.push({ children: init.join("\n") });
+  return scripts;
 }
 
 type Gtag = (...args: unknown[]) => void;

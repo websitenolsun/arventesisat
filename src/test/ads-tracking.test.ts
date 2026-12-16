@@ -39,20 +39,34 @@ describe("configuration", () => {
     expect(adsHeadScripts(empty)).toEqual([]);
   });
 
-  it("emits Google's GTM- snippet unchanged", () => {
-    const [loader, init] = adsHeadScripts({ ...empty, tagId: "GTM-W7ZFT72P" });
-    expect(loader).toEqual({
+  it("emits Google's GTM- snippet alone when no Ads id is set", () => {
+    const scripts = adsHeadScripts({ ...empty, tagId: "GTM-W7ZFT72P" });
+    expect(scripts).toHaveLength(2);
+    expect(scripts[0]).toEqual({
       src: "https://www.googletagmanager.com/gtm.js?id=GTM-W7ZFT72P",
       async: true,
     });
-    expect(init?.children).toContain("gtag('js', new Date());");
-    expect(init?.children).not.toContain("gtag('config'");
+    const init = scripts[1] as { children: string };
+    expect(init.children).toContain("gtag('js', new Date());");
+    expect(init.children).not.toContain("gtag('config'");
   });
 
-  it("uses gtag.js with config for AW-/G- tag ids", () => {
-    const [loader, init] = adsHeadScripts({ ...empty, tagId: "AW-1234567890" });
-    expect(loader?.src).toBe("https://www.googletagmanager.com/gtag/js?id=AW-1234567890");
-    expect(init?.children).toContain("gtag('config', 'AW-1234567890');");
+  it("adds gtag.js and config for the Ads id next to the GTM container", () => {
+    const scripts = adsHeadScripts(config);
+    expect(scripts.map((s) => ("src" in s ? s.src : "inline"))).toEqual([
+      "https://www.googletagmanager.com/gtm.js?id=GTM-W7ZFT72P",
+      "https://www.googletagmanager.com/gtag/js?id=AW-1234567890",
+      "inline",
+    ]);
+    const init = scripts[2] as { children: string };
+    expect(init.children).toContain("gtag('config', 'AW-1234567890');");
+  });
+
+  it("uses gtag.js with config for an AW- tag id without duplicates", () => {
+    const scripts = adsHeadScripts({ ...empty, tagId: "AW-1234567890", id: "AW-1234567890" });
+    expect(scripts).toHaveLength(2);
+    const init = scripts[1] as { children: string };
+    expect(init.children.match(/gtag\('config'/g)).toHaveLength(1);
   });
 
   it("sends conversions only with a valid AW- id", () => {
