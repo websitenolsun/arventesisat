@@ -5,11 +5,17 @@ import {
   classifyContactHref,
   installContactClickTracking,
   isAdsTrackingEnabled,
+  isGoogleTagEnabled,
   sendContactConversion,
 } from "@/lib/ads-tracking";
 import { CONTACT } from "@/data/arven";
 
-const config = { id: "AW-1234567890", phoneLabel: "telLabel", whatsappLabel: "waLabel" };
+const config = {
+  tagId: "GTM-W7ZFT72P",
+  id: "AW-1234567890",
+  phoneLabel: "telLabel",
+  whatsappLabel: "waLabel",
+};
 
 describe("classifyContactHref", () => {
   it("recognises the site's phone and WhatsApp links", () => {
@@ -26,14 +32,33 @@ describe("classifyContactHref", () => {
 });
 
 describe("configuration", () => {
-  it("stays off until a valid AW- id is set", () => {
-    expect(isAdsTrackingEnabled({ id: "" })).toBe(false);
-    expect(isAdsTrackingEnabled({ id: "GTM-ABC123" })).toBe(false);
-    expect(isAdsTrackingEnabled({ id: "AW-1234567890" })).toBe(true);
-    expect(adsHeadScripts({ id: "" })).toEqual([]);
-    expect(adsHeadScripts({ id: "AW-1234567890" })[0]).toMatchObject({
-      src: "https://www.googletagmanager.com/gtag/js?id=AW-1234567890",
+  const empty = { tagId: "", id: "", phoneLabel: "", whatsappLabel: "" };
+
+  it("adds no Google code while the tag id is empty", () => {
+    expect(isGoogleTagEnabled({ tagId: "" })).toBe(false);
+    expect(adsHeadScripts(empty)).toEqual([]);
+  });
+
+  it("emits Google's GTM- snippet unchanged", () => {
+    const [loader, init] = adsHeadScripts({ ...empty, tagId: "GTM-W7ZFT72P" });
+    expect(loader).toEqual({
+      src: "https://www.googletagmanager.com/gtm.js?id=GTM-W7ZFT72P",
+      async: true,
     });
+    expect(init?.children).toContain("gtag('js', new Date());");
+    expect(init?.children).not.toContain("gtag('config'");
+  });
+
+  it("uses gtag.js with config for AW-/G- tag ids", () => {
+    const [loader, init] = adsHeadScripts({ ...empty, tagId: "AW-1234567890" });
+    expect(loader?.src).toBe("https://www.googletagmanager.com/gtag/js?id=AW-1234567890");
+    expect(init?.children).toContain("gtag('config', 'AW-1234567890');");
+  });
+
+  it("sends conversions only with a valid AW- id", () => {
+    expect(isAdsTrackingEnabled({ id: "" })).toBe(false);
+    expect(isAdsTrackingEnabled({ id: "GTM-W7ZFT72P" })).toBe(false);
+    expect(isAdsTrackingEnabled({ id: "AW-1234567890" })).toBe(true);
   });
 });
 
@@ -58,9 +83,7 @@ describe("sendContactConversion", () => {
     const win = { gtag, dataLayer: [] as unknown[] } as unknown as Window & {
       dataLayer: unknown[];
     };
-    expect(sendContactConversion("phone", win, { id: "", phoneLabel: "", whatsappLabel: "" })).toBe(
-      false,
-    );
+    expect(sendContactConversion("phone", win, { ...config, id: "" })).toBe(false);
     expect(gtag).not.toHaveBeenCalled();
     expect(win.dataLayer).toEqual([{ event: "phone_click" }]);
   });

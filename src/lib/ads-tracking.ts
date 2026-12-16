@@ -1,30 +1,37 @@
 /**
- * Google Ads dönüşüm izleme (telefon ve WhatsApp tıklamaları).
+ * Google etiketi ve Google Ads dönüşüm izleme (telefon ve WhatsApp tıklamaları).
  *
- * Google Ads'te dönüşüm işlemleri oluşturulunca aşağıdaki üç değer doldurulur:
- *   - id:            Dönüşüm Kimliği, "AW-1234567890" biçiminde
- *   - phoneLabel:    "Sitede Telefon Tıklaması" dönüşümünün etiketi
+ * Doldurulacak alanlar:
+ *   - tagId:         Google Ads'in verdiği Google etiketi kimliği ("GTM-…", "GT-…", "G-…" ya da "AW-…").
+ *                    Google'ın "Manuel olarak yükleme" ekranındaki kod parçası bununla aynıdır.
+ *   - id:            Dönüşüm Kimliği, "AW-1234567890" biçiminde (dönüşüm işleminin etiket ekranında
+ *                    send_to: 'AW-…/…' içindeki "/" işaretinden önceki kısım)
+ *   - phoneLabel:    "Sitede Telefon Tıklaması" dönüşümünün etiketi ("/" işaretinden sonraki kısım)
  *   - whatsappLabel: "WhatsApp Tıklaması" dönüşümünün etiketi
  *
- * `id` boş ya da hatalı olduğu sürece hiçbir Google kodu yüklenmez ve site
- * bugünkü gibi çalışır. Kimlik girilince:
- *   1. gtag.js her sayfanın <head> bölümüne eklenir (reklamdan gelen ziyaretçinin
- *      tıklama kimliği saklanır; GTM'deki "Dönüşüm Bağlayıcı"nın karşılığı).
- *   2. Sitedeki herhangi bir `tel:` bağlantısına tıklama "phoneLabel",
- *      `wa.me` / WhatsApp bağlantısına tıklama "whatsappLabel" dönüşümünü gönderir.
- *      Bağlantılar tek tek etiketlenmez; yeni eklenen butonlar da otomatik sayılır.
+ * tagId doluysa Google'ın verdiği etiket her sayfanın <head> bölümüne eklenir (Google Ads'in
+ * "etiket algılandı" kontrolü bunu arar). id ve etiketler de doluysa sitedeki her `tel:`
+ * bağlantısına tıklama "phoneLabel", her `wa.me` / WhatsApp bağlantısına tıklama "whatsappLabel"
+ * dönüşümünü gönderir. Bağlantılar tek tek etiketlenmez; yeni eklenen butonlar da otomatik sayılır.
  *
  * Reklamdan gelen aramalar (arama öğesi) Google Ads'in kendisinde sayılır, kod gerektirmez.
  */
 export const GOOGLE_ADS = {
+  tagId: "GTM-W7ZFT72P",
   id: "",
   phoneLabel: "",
   whatsappLabel: "",
 } as const;
 
 export type ContactClickKind = "phone" | "whatsapp";
+type AdsConfig = { tagId: string; id: string; phoneLabel: string; whatsappLabel: string };
 
+const TAG_ID_PATTERN = /^(GTM|GT|G|AW)-[A-Z0-9]{4,}$/;
 const ADS_ID_PATTERN = /^AW-\d{6,}$/;
+
+export function isGoogleTagEnabled(config: { tagId: string } = GOOGLE_ADS): boolean {
+  return TAG_ID_PATTERN.test(config.tagId.trim());
+}
 
 export function isAdsTrackingEnabled(config: { id: string } = GOOGLE_ADS): boolean {
   return ADS_ID_PATTERN.test(config.id.trim());
@@ -46,21 +53,25 @@ export function classifyContactHref(href: string | null | undefined): ContactCli
   return null;
 }
 
-/** Kök rotanın head() fonksiyonuna eklenecek gtag.js etiketleri. Kimlik yoksa boş liste. */
-export function adsHeadScripts(config: { id: string } = GOOGLE_ADS) {
-  if (!isAdsTrackingEnabled(config)) return [];
-  const id = config.id.trim();
-  return [
-    { src: `https://www.googletagmanager.com/gtag/js?id=${id}`, async: true },
-    {
-      children: [
-        "window.dataLayer = window.dataLayer || [];",
-        "function gtag(){dataLayer.push(arguments);}",
-        "gtag('js', new Date());",
-        `gtag('config', '${id}');`,
-      ].join("\n"),
-    },
+/**
+ * Kök rotanın head() fonksiyonuna eklenecek Google etiketi.
+ * GTM-… kimliği için Google'ın verdiği kod parçasının aynısı (gtm.js + gtag('js')) üretilir.
+ * Etiket kimliği yoksa boş liste döner ve sayfaya hiçbir Google kodu eklenmez.
+ */
+export function adsHeadScripts(config: AdsConfig = GOOGLE_ADS) {
+  if (!isGoogleTagEnabled(config)) return [];
+  const tagId = config.tagId.trim();
+  const isContainer = tagId.startsWith("GTM-");
+  const src = isContainer
+    ? `https://www.googletagmanager.com/gtm.js?id=${tagId}`
+    : `https://www.googletagmanager.com/gtag/js?id=${tagId}`;
+  const init = [
+    "window.dataLayer = window.dataLayer || [];",
+    "function gtag(){dataLayer.push(arguments);}",
+    "gtag('js', new Date());",
   ];
+  if (!isContainer) init.push(`gtag('config', '${tagId}');`);
+  return [{ src, async: true }, { children: init.join("\n") }];
 }
 
 type Gtag = (...args: unknown[]) => void;
@@ -70,9 +81,9 @@ type TrackingWindow = Window & { gtag?: Gtag; dataLayer?: unknown[] };
 export function sendContactConversion(
   kind: ContactClickKind,
   win: TrackingWindow = window as TrackingWindow,
-  config: { id: string; phoneLabel: string; whatsappLabel: string } = GOOGLE_ADS,
+  config: AdsConfig = GOOGLE_ADS,
 ): boolean {
-  // GTM / GA4 eklenirse kullanılabilsin diye olay her durumda dataLayer'a yazılır.
+  // Etiket yöneticisinde de kullanılabilsin diye olay her durumda dataLayer'a yazılır.
   win.dataLayer = win.dataLayer || [];
   win.dataLayer.push({ event: kind === "phone" ? "phone_click" : "whatsapp_click" });
 
