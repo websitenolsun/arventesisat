@@ -13,6 +13,7 @@ import { useEffect, type ReactNode } from "react";
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 import { SiteLayout } from "@/components/SiteLayout";
+import { adsHeadScripts, installContactClickTracking } from "@/lib/ads-tracking";
 
 function NotFoundComponent() {
   return (
@@ -111,6 +112,8 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       },
       { rel: "icon", href: "/favicon.png", type: "image/png" },
     ],
+    // Google Ads etiketi: src/lib/ads-tracking.ts içindeki kimlik doldurulunca yüklenir.
+    scripts: adsHeadScripts(),
   }),
   shellComponent: RootShell,
   component: RootComponent,
@@ -134,6 +137,9 @@ function RootShell({ children }: { children: ReactNode }) {
 
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
+
+  // Telefon ve WhatsApp tıklamalarını Google Ads dönüşümü olarak say (tarayıcıda, bir kez).
+  useEffect(() => installContactClickTracking(), []);
 
   return (
     <QueryClientProvider client={queryClient}>
