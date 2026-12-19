@@ -1,6 +1,6 @@
 import arvenLogo from "@/assets/arven-logo.webp";
 import headerLogo from "@/assets/arven-header-logo.png";
-import heroThermal from "@/assets/hero-thermal-camera.png";
+import heroThermal from "@/assets/hero-thermal-camera.webp";
 import serviceLeak from "@/assets/service-leak-detection.webp";
 import serviceDrain from "@/assets/service-drain-cleaning.webp";
 import serviceBathroom from "@/assets/service-bathroom-toilet.webp";
