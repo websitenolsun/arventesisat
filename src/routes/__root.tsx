@@ -14,6 +14,7 @@ import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 import { SiteLayout } from "@/components/SiteLayout";
 import { adsHeadScripts, installContactClickTracking } from "@/lib/ads-tracking";
+import { clarityHeadScripts } from "@/lib/clarity";
 
 function NotFoundComponent() {
   return (
@@ -113,7 +114,8 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { rel: "icon", href: "/favicon.png", type: "image/png" },
     ],
     // Google Ads etiketi: src/lib/ads-tracking.ts içindeki kimlik doldurulunca yüklenir.
-    scripts: adsHeadScripts(),
+    // Microsoft Clarity: src/lib/clarity.ts içindeki proje kimliğiyle yüklenir.
+    scripts: [...adsHeadScripts(), ...clarityHeadScripts()],
   }),
   shellComponent: RootShell,
   component: RootComponent,
