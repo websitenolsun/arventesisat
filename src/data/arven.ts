@@ -37,6 +37,20 @@ export const CONTACT = {
   hours: "Hafta içi & Hafta sonu 7/24",
 };
 
+/** Google İşletme Profili puanı — yorum sayısı değişince burayı güncelleyin. */
+export const GOOGLE_REVIEWS = {
+  rating: "5,0",
+  count: 31,
+};
+
+/** Hizmet sayfalarının üstünde gösterilen kısa güven maddeleri. */
+export const SERVICE_PROMISES = [
+  "7/24 açığız, gece ve hafta sonu dahil",
+  "Ortalama 30–45 dakikada kapınızdayız",
+  "İşe başlamadan önce yazılı fiyat",
+  "Faturalı ve garantili işçilik",
+];
+
 export const ASSETS = {
   logo: arvenLogo,
   headerLogo: headerLogo,

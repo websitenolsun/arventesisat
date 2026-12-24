@@ -1,6 +1,6 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
-import { ArrowLeft, CheckCircle2, MessageCircle, Phone } from "lucide-react";
-import { CONTACT, SERVICES } from "@/data/arven";
+import { ArrowLeft, CheckCircle2, Clock, MessageCircle, Phone, Star } from "lucide-react";
+import { CONTACT, GOOGLE_REVIEWS, SERVICE_PROMISES, SERVICES } from "@/data/arven";
 
 export const Route = createFileRoute("/hizmetler/$slug")({
   loader: ({ params }) => {
@@ -52,12 +52,76 @@ function HizmetDetay() {
             <h1 className="text-3xl font-extrabold tracking-tight text-primary sm:text-4xl">
               {service.title}
             </h1>
-            <p className="mt-4 text-base leading-relaxed text-foreground/85">{service.details}</p>
-
-            <div className="mt-8 overflow-hidden rounded-2xl border border-border">
-              <img src={service.image} alt={service.title} className="h-72 w-full object-cover sm:h-96" />
+            {/* Reklamdaki vaatlerle aynı mesaj: telefonda ilk ekranda görünür. */}
+            <div className="mt-4 flex flex-wrap items-center gap-2 text-sm font-semibold">
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-brand-orange/10 px-3 py-1.5 text-brand-orange">
+                <Clock className="h-4 w-4" />
+                7/24 · Ortalama 30–45 dk
+              </span>
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-surface-subtle px-3 py-1.5 text-primary">
+                <Star className="h-4 w-4 fill-amber-400 text-amber-400" />
+                Google'da {GOOGLE_REVIEWS.rating} · {GOOGLE_REVIEWS.count} yorum
+              </span>
             </div>
 
+            <p className="mt-4 text-base leading-relaxed text-foreground/85">{service.summary}</p>
+
+            <div className="mt-5 grid grid-cols-2 gap-2.5 lg:hidden">
+              <a
+                href={CONTACT.phoneHref}
+                className="flex items-center justify-center gap-2 rounded-full bg-brand-orange px-4 py-3.5 text-sm font-bold text-brand-orange-foreground"
+              >
+                <Phone className="h-4 w-4" />
+                Hemen Ara
+              </a>
+              <a
+                href={`${CONTACT.whatsappBase}?text=${encodeURIComponent(`Merhaba, ${service.title} için yardım istiyorum.`)}`}
+                target="_blank"
+                rel="noreferrer"
+                className="flex items-center justify-center gap-2 rounded-full bg-whatsapp px-4 py-3.5 text-sm font-bold text-whatsapp-foreground"
+              >
+                <MessageCircle className="h-4 w-4" />
+                WhatsApp
+              </a>
+            </div>
+
+            <ul className="mt-6 grid grid-cols-1 gap-2.5 sm:grid-cols-2">
+              {SERVICE_PROMISES.map((item) => (
+                <li
+                  key={item}
+                  className="flex items-start gap-2.5 text-sm font-medium text-foreground"
+                >
+                  <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-brand-orange" />
+                  {item}
+                </li>
+              ))}
+            </ul>
+
+            <p className="mt-6 text-base leading-relaxed text-foreground/85">{service.details}</p>
+
+            <div className="mt-8 overflow-hidden rounded-2xl border border-border">
+              <img
+                src={service.image}
+                alt={service.title}
+                className="h-56 w-full object-cover sm:h-96"
+              />
+            </div>
+
+            {service.steps.length > 0 && (
+              <div className="mt-8">
+                <h2 className="text-lg font-bold text-primary">Nasıl Çalışıyoruz?</h2>
+                <ol className="mt-4 space-y-3">
+                  {service.steps.map((step, index) => (
+                    <li key={step} className="flex items-start gap-3 text-sm text-foreground">
+                      <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-primary text-xs font-bold text-primary-foreground">
+                        {index + 1}
+                      </span>
+                      <span className="pt-0.5">{step}</span>
+                    </li>
+                  ))}
+                </ol>
+              </div>
+            )}
           </div>
 
           <aside className="lg:col-span-5">
